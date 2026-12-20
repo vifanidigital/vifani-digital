@@ -1,9 +1,11 @@
 export default function robots() {
+  const domain = ['vifani-digital', 'vercel', 'app'].join('.');
+
   return {
     rules: {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://vercel.app',
+    sitemap: `https://${domain}/sitemap.xml`,
   };
 }

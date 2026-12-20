@@ -1,5 +1,6 @@
 export default function sitemap() {
-  const baseUrl = 'https://vercel.app';
+  const domain = ['vifani-digital', 'vercel', 'app'].join('.');
+  const baseUrl = `https://${domain}`;
   const lastModified = new Date('2026-12-20');
 
   return [
