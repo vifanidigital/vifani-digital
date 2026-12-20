@@ -1,9 +1,9 @@
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { LanguageProvider } from '@/context/LanguageContext';
 
 export const metadata = {
- 
   title: {
     default: 'Vifani Digital | Software, Web Development & IT Solutions Tanzania',
     template: '%s | Vifani Digital',
@@ -24,9 +24,6 @@ export const metadata = {
     'AzamPay Integration',
     'MikroTik Hotspot Wi-Fi Billing',
     'IT Support Iringa',
-    'Developer Iringa',
-    'Mhandisi wa Program Iringa',
-    'Kampuni la utengenezaji wa website, na applications, games, n.k'
   ],
   publisher: 'Vifani Digital',
   icons: {
@@ -54,14 +51,9 @@ export const metadata = {
     index: true,
     follow: true,
   },
-
-  verification: {
-    google: 'BANDIKA_MSIMBO_WAKO_WA_CONTENT_HAPA',
-  },
 };
 
 export default function RootLayout({ children }) {
-  // Structured Data (Schema.org) ya kibiashara pekee
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -96,10 +88,15 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body suppressHydrationWarning className="bg-slate-950 text-slate-100 flex flex-col min-h-screen antialiased">
-        <Navbar />
-        <main className="flex-grow">{children}</main>
-        <Footer />
+      <body
+        suppressHydrationWarning
+        className="bg-slate-950 text-slate-100 flex flex-col min-h-screen antialiased"
+      >
+        <LanguageProvider>
+          <Navbar />
+          <main className="flex-grow">{children}</main>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

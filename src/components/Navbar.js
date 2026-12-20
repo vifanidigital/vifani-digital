@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
+import { useLanguage } from '@/context/LanguageContext';
 import {
   MessageCircle,
   Menu,
@@ -24,15 +25,18 @@ export default function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const { lang, changeLanguage } = useLanguage();
+
+  const isEn = lang === 'en';
 
   const whatsappLink = getWhatsAppUrl(
-    'Habari Vifani Digital! Nimetembelea tovuti yenu na nahitaji ushauri kuhusu huduma zenu.'
+    isEn
+      ? 'Hello Vifani Digital! I visited your website and would like a consultation about your services.'
+      : 'Habari Vifani Digital! Nimetembelea tovuti yenu na nahitaji ushauri kuhusu huduma zenu.'
   );
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -44,37 +48,37 @@ export default function Navbar() {
 
   const serviceShortcuts = [
     {
-      title: 'Tovuti & E-Commerce',
-      desc: 'Tovuti za kisasa, Shule & Maduka',
+      title: isEn ? 'Websites & E-Commerce' : 'Tovuti & E-Commerce',
+      desc: isEn ? 'Modern websites for Companies & Schools' : 'Tovuti za kisasa, Shule & Maduka',
       href: '/mawasiliano?package=Business%20Pro%20Website&price=TZS%20450%2C000',
       icon: <Code2 className="w-5 h-5 text-blue-400" />,
     },
     {
-      title: 'Mifumo & Malipo ya Simu',
-      desc: 'M-Pesa, Mixx, AzamPay & Bulk SMS',
+      title: isEn ? 'Systems & Mobile Money APIs' : 'Mifumo & Malipo ya Simu',
+      desc: isEn ? 'M-Pesa, Mixx, AzamPay & Bulk SMS' : 'M-Pesa, Mixx, AzamPay & Bulk SMS',
       href: '/mawasiliano?package=Custom%20System%20%26%20FinTech%20API&price=TZS%20900%2C000%2B',
       icon: <CreditCard className="w-5 h-5 text-emerald-400" />,
     },
     {
-      title: 'Business Email & Maps',
-      desc: 'Email za ofisi & Google Profile',
+      title: isEn ? 'Business Email & Maps' : 'Business Email & Maps',
+      desc: isEn ? 'Corporate emails & Google Profile' : 'Email za ofisi & Google Profile',
       href: '/mawasiliano?package=Google%20Profile%20%26%20Business%20Email&price=TZS%2080%2C000',
       icon: <MailCheck className="w-5 h-5 text-purple-400" />,
     },
     {
-      title: 'IT Support & Wi-Fi Hotspot',
-      desc: 'Kuuza Wi-Fi kwa vocha & CCTV',
+      title: isEn ? 'IT Support & Wi-Fi Hotspot' : 'IT Support & Wi-Fi Hotspot',
+      desc: isEn ? 'Wi-Fi voucher billing & CCTV setup' : 'Kuuza Wi-Fi kwa vocha & CCTV',
       href: '/mawasiliano?package=IT%20Support%20%26%20Wi-Fi%20Hotspot&price=TZS%20100%2C000%2B',
       icon: <Wifi className="w-5 h-5 text-amber-400" />,
     },
   ];
 
   const navLinks = [
-    { name: 'Nyumbani', href: '/' },
-    { name: 'Huduma & Bei', href: '/huduma', hasDropdown: true },
-    { name: 'Kazi Zetu', href: '/miradi' },
-    { name: 'Kuhusu Sisi', href: '/kuhusu' },
-    { name: 'Wasiliana Nasi', href: '/mawasiliano' },
+    { name: isEn ? 'Home' : 'Nyumbani', href: '/' },
+    { name: isEn ? 'Services & Pricing' : 'Huduma & Bei', href: '/huduma', hasDropdown: true },
+    { name: isEn ? 'Our Work' : 'Kazi Zetu', href: '/miradi' },
+    { name: isEn ? 'About Us' : 'Kuhusu Sisi', href: '/kuhusu' },
+    { name: isEn ? 'Contact' : 'Wasiliana Nasi', href: '/mawasiliano' },
   ];
   return (
     <header className="sticky top-0 z-50 w-full">
@@ -83,7 +87,8 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
-              <Sparkles className="w-3.5 h-3.5" /> Ushauri wa Kwanza ni Bure!
+              <Sparkles className="w-3.5 h-3.5" />
+              {isEn ? 'Free Initial Consultation!' : 'Ushauri wa Kwanza ni Bure!'}
             </span>
             <span className="hidden md:flex items-center gap-1 text-slate-400">
               <MapPin className="w-3.5 h-3.5 text-blue-400" /> Iringa, Tanzania
@@ -146,7 +151,7 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
-                      className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 ${
+                      className={`px-3.5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 ${
                         isActive
                           ? 'bg-blue-600/15 text-blue-400 border border-blue-500/30'
                           : 'text-slate-300 hover:text-white hover:bg-slate-900'
@@ -161,7 +166,7 @@ export default function Navbar() {
                     </Link>
 
                     {dropdownOpen && (
-                      <div className="absolute left-0 top-full pt-2 w-[480px] z-50">
+                      <div className="absolute left-0 top-full pt-2 w-[460px] z-50">
                         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-2xl shadow-black/80 grid grid-cols-1 gap-2">
                           {serviceShortcuts.map((item, idx) => (
                             <Link
@@ -187,7 +192,9 @@ export default function Navbar() {
                               href="/huduma"
                               className="w-full py-2.5 px-3 rounded-xl bg-blue-600/15 hover:bg-blue-600/25 text-blue-400 text-xs font-bold flex items-center justify-center gap-1.5 transition"
                             >
-                              <span>Angalia Vifurushi Vyote na Bei Zake</span>
+                              <span>
+                                {isEn ? 'View All Packages & Pricing' : 'Angalia Vifurushi Vyote na Bei Zake'}
+                              </span>
                               <ArrowRight className="w-3.5 h-3.5" />
                             </Link>
                           </div>
@@ -202,7 +209,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
+                  className={`px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
                     isActive
                       ? 'bg-blue-600/15 text-blue-400 border border-blue-500/30'
                       : 'text-slate-300 hover:text-white hover:bg-slate-900'
@@ -213,30 +220,52 @@ export default function Navbar() {
               );
             })}
           </div>
+          {/* Right Action Buttons + Language Switcher */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* SW | EN Toggle Pill */}
+            <div className="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => changeLanguage('sw')}
+                className={`px-2 py-1.5 rounded-lg transition ${
+                  lang === 'sw' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                SW
+              </button>
+              <button
+                type="button"
+                onClick={() => changeLanguage('en')}
+                className={`px-2 py-1.5 rounded-lg transition ${
+                  lang === 'en' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                EN
+              </button>
+            </div>
 
-          {/* Right Action Buttons */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
             <Link
               href="/mawasiliano"
-              className="hidden sm:inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-blue-600/20"
+              className="hidden sm:inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition shadow-lg shadow-blue-600/20"
             >
-              <span>Omba Huduma</span>
+              <span>{isEn ? 'Get a Quote' : 'Omba Huduma'}</span>
             </Link>
 
             <a
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-lg shadow-emerald-600/20"
+              className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-lg shadow-emerald-600/20"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp</span>
+              <span className="hidden md:inline">WhatsApp</span>
             </a>
 
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition"
-              aria-label="Fungua Menyu"
+              className="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
+              aria-label="Menu"
             >
               {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -270,7 +299,7 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className="w-full py-3 rounded-xl bg-blue-600 text-white text-sm font-bold text-center"
               >
-                Omba Huduma Sasa
+                {isEn ? 'Request a Service Now' : 'Omba Huduma Sasa'}
               </Link>
               <div className="flex items-center justify-between text-xs text-slate-400 px-1 pt-1">
                 <span>+255 750 333 572</span>
