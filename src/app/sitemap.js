@@ -1,15 +1,48 @@
 export default function sitemap() {
-  const domain = ['vifani-digital', 'vercel', 'app'].join('.');
-  const baseUrl = `https://${domain}`;
-  const lastModified = new Date('2026-12-20');
+  const baseUrl = 'https://vifanidigital.com';
 
   return [
-    { url: baseUrl, lastModified },
-    { url: `${baseUrl}/huduma`, lastModified },
-    { url: `${baseUrl}/miradi`, lastModified },
-    { url: `${baseUrl}/kuhusu`, lastModified },
-    { url: `${baseUrl}/mawasiliano`, lastModified },
-    { url: `${baseUrl}/privacy`, lastModified },
-    { url: `${baseUrl}/terms`, lastModified },
+    {
+      url: baseUrl,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/huduma`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/miradi`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/kuhusu`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/mawasiliano`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
   ];
 }
