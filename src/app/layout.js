@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata = {
+ 
   title: {
     default: 'Vifani Digital | Software, Web Development & IT Solutions Tanzania',
     template: '%s | Vifani Digital',
@@ -52,6 +53,10 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
+  },
+
+  verification: {
+    google: 'BANDIKA_MSIMBO_WAKO_WA_CONTENT_HAPA',
   },
 };
 
