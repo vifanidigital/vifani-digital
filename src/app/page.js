@@ -4,30 +4,36 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import { useLanguage } from '@/context/LanguageContext';
+import { servicesData } from '@/lib/services';
 import {
   Code2,
   CreditCard,
   MailCheck,
   Wifi,
+  Bot,
   MessageCircle,
   CheckCircle2,
+  XCircle,
   ArrowRight,
+  ExternalLink,
   Sparkles,
   Zap,
   Shield,
   TrendingUp,
-  Star,
   Globe,
   Smartphone,
   Server,
   ChevronRight,
   MapPin,
+  Radio,
+  Clock,
 } from 'lucide-react';
 
 export default function Home() {
   const [activeShowcase, setActiveShowcase] = useState(0);
   const { lang } = useLanguage();
-  const isEn = lang === 'en';
+  const currentLang = lang === 'en' ? 'en' : 'sw';
+  const isEn = currentLang === 'en';
 
   const whatsappLink = getWhatsAppUrl(
     isEn
@@ -35,78 +41,89 @@ export default function Home() {
       : 'Habari Vifani Digital! Nimetembelea tovuti yenu na nahitaji ushauri kuhusu huduma zenu.'
   );
 
+  // Vifurushi 3 vikuu kutoka src/lib/services.js
+  const featuredPackages = servicesData.packages.filter((pkg) =>
+    ['starter-landing-page', 'business-pro-website', 'ecommerce-online-store'].includes(pkg.id)
+  );
   const coreServices = [
     {
-      title: isEn ? 'Websites & Mobile Apps' : 'Tovuti & Mobile Apps',
-      tag: 'Web & Mobile',
+      title: isEn ? 'Websites & Online Stores' : 'Tovuti & Maduka Mtandaoni',
+      tag: 'Web & E-Commerce',
+      targetPackage: 'Business Pro Website',
       description: isEn
-        ? 'We build fast, modern websites and Android/iOS apps designed to elevate your brand and attract clients.'
-        : 'Tunatengeneza tovuti za kisasa zinazofunguka kwa kasi ya ajabu na Apps za Android/iOS zinazokuza chapa yako.',
+        ? 'We build fast, mobile-first websites and online stores engineered to rank on Google and turn visitors into paying customers.'
+        : 'Tunatengeneza tovuti za kisasa zinazofunguka kwa kasi na maduka ya mtandaoni yaliyoundwa kupanda Google na kuleta wateja.',
       icon: <Code2 className="w-7 h-7 text-blue-400" />,
       color: 'from-blue-600/20 to-blue-900/5 border-blue-500/30 hover:border-blue-400',
       features: isEn
-        ? ['Company, School & Hotel Websites', 'E-Commerce & Online Stores', 'Google Play Store Publishing']
-        : ['Tovuti za Kampuni, Shule & Hoteli', 'E-Commerce & Maduka Mtandaoni', 'Google Play Store Publishing'],
+        ? ['Company, School, Church & Hotel Websites', 'E-Commerce with M-Pesa & AzamPay', '1-Year Domain (.co.tz / .com) Included']
+        : ['Tovuti za Kampuni, Shule, Kanisa & Hoteli', 'Duka Mtandaoni lenye M-Pesa & AzamPay', 'Domain (.co.tz / .com) Mwaka 1 Bure'],
+    },
+    {
+      title: isEn ? 'AI Chatbots & WhatsApp Bots' : 'AI Chatbots & WhatsApp Bots',
+      tag: '24/7 Automation',
+      targetPackage: 'AI Website Chatbot & Assistant',
+      description: isEn
+        ? 'Automate customer replies 24/7 in Swahili and English on your website and WhatsApp Business with instant price menus.'
+        : 'Weka msaidizi wa AI anayejibu wateja wako saa 24 kwa Kiswahili na Kiingereza kwenye tovuti na WhatsApp Business.',
+      icon: <Bot className="w-7 h-7 text-cyan-400" />,
+      color: 'from-cyan-600/20 to-cyan-900/5 border-cyan-500/30 hover:border-cyan-400',
+      features: isEn
+        ? ['Custom AI Trained on Your Prices & Services', 'WhatsApp Instant Menu & Order Replies', 'Automatic Lead Capture to Your Phone']
+        : ['AI Inayofunzwa Bei & Huduma Zako', 'Menyu ya WhatsApp Inayojibu Papo Hapo', 'Inakusanya Namba za Wateja Kiotomatiki'],
     },
     {
       title: isEn ? 'Payment Systems & FinTech' : 'Mifumo ya Malipo & FinTech',
-      tag: 'FinTech APIs',
+      tag: 'FinTech & Custom Systems',
+      targetPackage: 'Custom System & FinTech API',
       description: isEn
-        ? 'Integrate your business with M-Pesa, Mixx by Yas, and AzamPay to collect payments and send instant SMS receipts.'
-        : 'Unganisha biashara yako na M-Pesa, Mixx by Yas, na AzamPay ili kupokea malipo na kutuma risiti za SMS papo hapo.',
+        ? 'Custom management systems for Vikoba, schools, and businesses integrated with M-Pesa, Mixx by Yas, AzamPay, and Bulk SMS.'
+        : 'Mifumo maalum ya Vikoba, shule, na biashara iliyounganishwa na malipo ya M-Pesa, Mixx by Yas, AzamPay, na Bulk SMS.',
       icon: <CreditCard className="w-7 h-7 text-emerald-400" />,
       color: 'from-emerald-600/20 to-emerald-900/5 border-emerald-500/30 hover:border-emerald-400',
       features: isEn
-        ? ['Mobile Money Push (USSD/STK)', 'Vikoba, SACCOS & School Fee Systems', 'Bulk SMS (NextSMS / Africa’s Talking)']
-        : ['Mobile Money Push (USSD/STK)', 'Mifumo ya Vikoba, SACCOS & Ada', 'Bulk SMS (NextSMS / Africa’s Talking)'],
+        ? ['Mobile Money Push (USSD/STK) Integration', 'Vikoba, SACCOS & School Fee Systems', 'Bulk SMS Alerts (NextSMS / Africa’s Talking)']
+        : ['Mobile Money Push (USSD/STK) Integration', 'Mifumo ya Vikoba, SACCOS & Ada za Shule', 'Taarifa za Bulk SMS Kiotomatiki'],
     },
     {
-      title: isEn ? 'Business Email & Google SEO' : 'Business Email & Google SEO',
-      tag: 'Digital Identity',
+      title: isEn ? 'Business Email, Cloud & IT' : 'Business Email, Cloud & IT',
+      tag: 'Identity & Infrastructure',
+      targetPackage: 'Google Profile & Business Email',
       description: isEn
-        ? 'Build trust with official corporate emails (@yourcompany.co.tz) and rank #1 on Google Maps locally.'
-        : 'Jenga uaminifu kwa kutumia barua pepe za kiofisi (@kampuniyako.co.tz) na kuonekana namba moja kwenye Google Maps.',
+        ? 'Official corporate emails (@yourcompany.co.tz), Google Maps verification, Linux VPS servers, and Wi-Fi hotspot billing.'
+        : 'Barua pepe rasmi za kiofisi (@kampuniyako.co.tz), usajili wa Google Maps, seva za Cloud VPS, na mifumo ya Wi-Fi.',
       icon: <MailCheck className="w-7 h-7 text-purple-400" />,
       color: 'from-purple-600/20 to-purple-900/5 border-purple-500/30 hover:border-purple-400',
       features: isEn
-        ? ['Domain Registration (.co.tz / .com)', 'Spam-Free Corporate Emails', 'Google Business Profile Optimization']
-        : ['Usajili wa Domain (.co.tz / .com)', 'Barua Pepe za Kiofisi Zisizoingia Spam', 'Google Business Profile Optimization'],
-    },
-    {
-      title: isEn ? 'IT Support & Wi-Fi Hotspot' : 'IT Support & Wi-Fi Hotspot',
-      tag: 'Infrastructure',
-      description: isEn
-        ? 'Office technical support, CCTV security cameras, and automated Wi-Fi voucher billing systems (MikroTik).'
-        : 'Huduma za kiufundi za ofisi, kamera za ulinzi (CCTV), na mifumo ya kuuza Wi-Fi kwa vocha (MikroTik).',
-      icon: <Wifi className="w-7 h-7 text-amber-400" />,
-      color: 'from-amber-600/20 to-amber-900/5 border-amber-500/30 hover:border-amber-400',
-      features: isEn
-        ? ['Hotspot Wi-Fi Billing Systems', 'CCTV Cameras & Office Networking', 'Computer & Printer Maintenance']
-        : ['Hotspot Wi-Fi Billing Systems', 'CCTV Cameras & Office Networking', 'Matengenezo ya Kompyuta & Printers'],
+        ? ['Corporate Emails & Google Business Profile', 'Linux Cloud VPS & Daily Backups', 'MikroTik Hotspot Wi-Fi Voucher Billing']
+        : ['Business Emails & Google Business Profile', 'Seva za Linux Cloud VPS & Auto Backups', 'Mfumo wa Kuuza Wi-Fi kwa Vocha (MikroTik)'],
     },
   ];
+
   const showcaseItems = [
+    {
+      title: 'Aura Radio Online (aura.or.tz)',
+      badge: isEn ? 'Live Production Platform' : 'Mfumo Ulio Hewani (Live)',
+      summary: isEn
+        ? 'A 24/7 live digital radio streaming platform built and deployed by Vifani Digital—allowing listeners worldwide to tune in seamlessly on mobile and desktop.'
+        : 'Jukwaa la redio ya mtandaoni linalorusha matangazo mubashara (Live Audio Stream) saa 24 na kuwafikia wasikilizaji popote duniani kupitia simu na kompyuta.',
+      metrics: isEn
+        ? ['Live at aura.or.tz', '24/7 Cloud Audio Stream', 'Fast Mobile Playback']
+        : ['Iko Hewani: aura.or.tz', 'Matangazo Mubashara Saa 24', 'Inafunguka kwa Kasi Simuni'],
+      liveUrl: 'https://aura.or.tz',
+      internalLink: '/miradi',
+    },
     {
       title: isEn ? 'Vifani Jamii — Vikoba & SACCOS Platform' : 'Vifani Jamii — Mfumo wa Vikoba & SACCOS',
       badge: 'FinTech SaaS & SMS Automation',
       summary: isEn
-        ? 'A digital record-keeping platform for community savings groups (Vikoba), shares, loans, and repayments—integrated with automated SMS reminders for debts and meetings.'
+        ? 'A digital record-keeping platform for savings groups (Vikoba), shares, loans, and repayments—integrated with automated SMS reminders for debts and meetings.'
         : 'Mfumo wa kutunza kumbukumbu za hisa, michango, mikopo, na marejesho ya vikoba, ukiwa umeunganishwa na SMS API kutuma vikumbusho vya madeni na vikao kiotomatiki.',
       metrics: isEn
-        ? ['Vikoba Records', 'Auto Debt SMS Reminders', 'Meeting Alerts']
-        : ['Kumbukumbu za Vikoba', 'SMS Reminder za Madeni', 'Taarifa za Vikao Auto'],
-      link: '/miradi',
-    },
-    {
-      title: 'Aura Radio Online (aura.or.tz)',
-      badge: 'Online Radio & Media Streaming',
-      summary: isEn
-        ? 'A 24/7 live audio streaming web platform allowing listeners worldwide to tune into live broadcasts seamlessly on mobile and desktop.'
-        : 'Jukwaa la redio ya mtandaoni linalorusha matangazo mubashara (Live Audio Stream) saa 24 na kuwafikia wasikilizaji popote duniani kupitia simu na kompyuta.',
-      metrics: isEn
-        ? ['24/7 Live Streaming', 'Official (.or.tz) Domain', 'Fast Mobile Playback']
-        : ['24/7 Live Streaming', 'Kikoa Rasmi (.or.tz)', 'Kasi ya Juu Kwenye Simu'],
-      link: '/miradi',
+        ? ['Automated Debt SMS', 'Shares & Loan Tracking', 'Transparent Group Ledger']
+        : ['SMS Reminder za Madeni', 'Hesabu za Hisa & Mikopo', 'Uwazi kwa Wanachama Wote'],
+      liveUrl: null,
+      internalLink: '/miradi',
     },
     {
       title: isEn ? 'Vifani Hotspot Wi-Fi Billing Solution' : 'Vifani Hotspot Wi-Fi Billing Solution',
@@ -115,52 +132,29 @@ export default function Home() {
         ? 'A voucher-based Wi-Fi management and billing solution powered by MikroTik RouterOS to control user time, bandwidth, and access automatically.'
         : 'Mfumo wa kuuza intaneti ya Wi-Fi kwa vocha na kudhibiti muda na kasi ya watumiaji kiotomatiki kwa kutumia MikroTik RouterOS.',
       metrics: isEn
-        ? ['MikroTik Hotspot', 'Time & Data Vouchers', 'Easy Management']
-        : ['MikroTik Hotspot', 'Vocha za Muda & Data', 'Uendeshaji Rahisi'],
-      link: '/miradi',
-    },
-  ];
-
-  const testimonials = [
-    {
-      name: 'Mwl. Joseph Mwakalinga',
-      role: isEn ? 'School Director • Iringa' : 'Mkurugenzi wa Shule • Iringa',
-      quote: isEn
-        ? 'Since Vifani Digital built our website and connected us to Google Maps, new parents find us easily online and communication is much more modern.'
-        : 'Tangu Vifani Digital watutengenezee tovuti na kutuunganisha na Google Maps, wazazi wapya wanatupata kirahisi mtandaoni na mawasiliano yamekuwa ya kisasa.',
-    },
-    {
-      name: 'Neema Kihwelo',
-      role: isEn ? 'Business Owner' : 'Mmiliki wa Duka & Biashara',
-      quote: isEn
-        ? 'Our official corporate emails (@ourcompany.co.tz) gave us huge credibility when bidding for tenders. Their service is fast and responsive.'
-        : 'Barua pepe za kiofisi (@kampuniyetu.co.tz) zimetupa heshima kubwa tunapoomba tenda. Huduma yao ni ya haraka na wanajibu muda wote.',
-    },
-    {
-      name: 'Baraka Mgaya',
-      role: isEn ? 'Hostel & Wi-Fi Manager' : 'Msimamizi wa Hostel & Wi-Fi',
-      quote: isEn
-        ? 'The Wi-Fi voucher billing system they installed simplified everything. I no longer have to sit at the door selling internet—the system runs itself.'
-        : 'Mfumo wa kuuza Wi-Fi kwa vocha walionifungia umerahisisha kila kitu. Sihitaji kukaa mlangoni kuuza intaneti tena, mfumo unafanya kazi wenyewe.',
+        ? ['MikroTik RouterOS', 'Time & Data Vouchers', 'Automated Access Control']
+        : ['MikroTik RouterOS', 'Vocha za Muda & Data', 'Udhibiti wa Kiotomatiki'],
+      liveUrl: null,
+      internalLink: '/miradi',
     },
   ];
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 overflow-hidden">
       {/* 1. HERO SECTION */}
-      <section className="relative pt-16 pb-24 md:pt-24 md:pb-32 border-b border-slate-900">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-blue-600/20 blur-[130px] rounded-full pointer-events-none" />
+      <section className="relative pt-14 pb-20 md:pt-20 md:pb-28 border-b border-slate-900">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-blue-600/20 blur-[130px] rounded-full pointer-events-none" />
         <div className="absolute bottom-0 right-10 w-[400px] h-[300px] bg-emerald-600/10 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-8 text-xs sm:text-sm font-semibold text-blue-300 bg-blue-950/70 border border-blue-700/50 rounded-full shadow-lg">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-7 text-xs sm:text-sm font-semibold text-blue-300 bg-blue-950/70 border border-blue-700/50 rounded-full shadow-lg">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
             </span>
             <span>
               {isEn
-                ? 'Modern Technology • Iringa & Across Tanzania'
-                : 'Teknolojia ya Kisasa • Iringa & Tanzania Nzima'}
+                ? 'Modern Software & AI Solutions • Iringa & Across Tanzania'
+                : 'Mifumo ya Kisasa & AI • Iringa & Tanzania Nzima'}
             </span>
           </div>
 
@@ -184,11 +178,11 @@ export default function Home() {
 
           <p className="max-w-2xl mx-auto text-base sm:text-xl text-slate-400 mb-10 leading-relaxed">
             {isEn
-              ? 'From Business Websites, M-Pesa & AzamPay Payment Systems, and Corporate Emails to IT Support and Wi-Fi Billing. We turn your ideas into revenue-generating systems.'
-              : 'Kuanzia Tovuti za Kibiashara, Mifumo ya Malipo ya M-Pesa & AzamPay, Barua Pepe za Kiofisi, hadi huduma za IT na Wi-Fi. Tunageuza mawazo yako kuwa mfumo unaoingiza kipato.'}
+              ? 'From Business Websites, AI Chatbots, and M-Pesa/AzamPay Systems to Corporate Emails and Cloud VPS. We turn your business into a 24/7 automated machine.'
+              : 'Kuanzia Tovuti za Kibiashara, AI Chatbots, na Mifumo ya Malipo ya M-Pesa/AzamPay hadi Barua Pepe za Kiofisi na Cloud VPS. Tunafanya biashara yako ijiendeshe saa 24.'}
           </p>
 
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-16">
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-14">
             <Link
               href="/huduma"
               className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 shadow-xl shadow-blue-600/25 hover:-translate-y-1"
@@ -208,25 +202,84 @@ export default function Home() {
             </a>
           </div>
 
+          {/* Live System UI Preview Strip */}
+          <div className="max-w-5xl mx-auto mb-12 bg-slate-900/80 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-2xl text-left">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-red-500/80"></span>
+                <span className="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                <span className="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                <span className="ml-2 text-xs font-mono text-slate-400">vifanidigital.com — Live Automation Stack</span>
+              </div>
+              <span className="text-[11px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800/60 px-2.5 py-0.5 rounded-full">
+                ● System Active
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-slate-950 border border-slate-800/90 rounded-2xl p-4">
+                <div className="text-xs font-bold text-emerald-400 mb-1">1. Mobile Money API</div>
+                <div className="text-sm font-bold text-white">M-Pesa / AzamPay Push</div>
+                <p className="text-xs text-slate-400 mt-1">
+                  {isEn
+                    ? 'Customer pays via USSD prompt → Instant digital receipt sent.'
+                    : 'Mteja analipa kwa simu → Risiti ya SMS & Email inatumwa papo hapo.'}
+                </p>
+              </div>
+
+              <div className="bg-slate-950 border border-slate-800/90 rounded-2xl p-4">
+                <div className="text-xs font-bold text-blue-400 mb-1">2. AI & WhatsApp Bot</div>
+                <div className="text-sm font-bold text-white">24/7 Instant Replies</div>
+                <p className="text-xs text-slate-400 mt-1">
+                  {isEn
+                    ? 'Answers pricing & service questions automatically in Swahili & English.'
+                    : 'Inajibu maswali ya bei na huduma kiotomatiki hata ukiwa umelala.'}
+                </p>
+              </div>
+
+              <div className="bg-slate-950 border border-slate-800/90 rounded-2xl p-4">
+                <div className="text-xs font-bold text-purple-400 mb-1">3. Live Deployment</div>
+                <div className="text-sm font-bold text-white flex items-center gap-1.5">
+                  <span>aura.or.tz</span>
+                  <a
+                    href="https://aura.or.tz"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-400 hover:text-blue-300"
+                    title="Visit aura.or.tz"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  {isEn
+                    ? 'Real production platform running 24/7 on high-speed cloud servers.'
+                    : 'Mfumo halisi ulio hewani saa 24 kwenye seva zenye kasi ya juu.'}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Trust Metrics */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-3xl p-6">
             <div className="p-2">
               <div className="text-2xl sm:text-3xl font-extrabold text-white">
-                {isEn ? '3-7 Days' : 'Siku 3-7'}
+                {isEn ? '2-7 Days' : 'Siku 2-7'}
               </div>
               <div className="text-xs sm:text-sm text-slate-400 mt-1">
-                {isEn ? 'Full Website Live' : 'Tovuti Kamili Hewani'}
+                {isEn ? 'Website & Bot Delivery' : 'Tovuti & Bot Hewani'}
               </div>
             </div>
             <div className="p-2 border-l border-slate-800">
               <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400">99.9%</div>
               <div className="text-xs sm:text-sm text-slate-400 mt-1">
-                {isEn ? 'Server Speed & Security' : 'Kasi & Usalama wa Seva'}
+                {isEn ? 'Cloud Server Uptime' : 'Kasi & Usalama wa Seva'}
               </div>
             </div>
             <div className="p-2 md:border-l border-slate-800">
               <div className="text-2xl sm:text-3xl font-extrabold text-blue-400">24/7</div>
               <div className="text-xs sm:text-sm text-slate-400 mt-1">
-                {isEn ? 'Dedicated Support' : 'Usaidizi wa Karibu'}
+                {isEn ? 'Direct Technical Support' : 'Usaidizi wa Kiufundi'}
               </div>
             </div>
             <div className="p-2 border-l border-slate-800">
@@ -248,10 +301,10 @@ export default function Home() {
           </p>
           <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-12 text-slate-400 font-semibold text-sm sm:text-base">
             <span className="flex items-center gap-2 hover:text-white transition"><Globe className="w-4 h-4 text-blue-400" /> Next.js & React</span>
+            <span className="flex items-center gap-2 hover:text-white transition"><Bot className="w-4 h-4 text-cyan-400" /> AI & WhatsApp Bots</span>
             <span className="flex items-center gap-2 hover:text-white transition"><Smartphone className="w-4 h-4 text-emerald-400" /> M-Pesa & AzamPay API</span>
             <span className="flex items-center gap-2 hover:text-white transition"><MailCheck className="w-4 h-4 text-purple-400" /> Google Business & Email</span>
-            <span className="flex items-center gap-2 hover:text-white transition"><Server className="w-4 h-4 text-cyan-400" /> Cloud VPS & Linux</span>
-            <span className="flex items-center gap-2 hover:text-white transition"><Wifi className="w-4 h-4 text-amber-400" /> MikroTik Hotspot</span>
+            <span className="flex items-center gap-2 hover:text-white transition"><Server className="w-4 h-4 text-amber-400" /> Linux VPS & MikroTik</span>
           </div>
         </div>
       </section>
@@ -271,7 +324,7 @@ export default function Home() {
             href="/huduma"
             className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-semibold text-sm"
           >
-            <span>{isEn ? 'View All Packages & Pricing' : 'Ona Vifurushi Vyote na Bei'}</span>
+            <span>{isEn ? 'View All 9 Packages & Pricing' : 'Ona Vifurushi Vyote 9 na Bei'}</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
@@ -306,25 +359,25 @@ export default function Home() {
               </ul>
 
               <Link
-                href="/huduma"
+                href={`/mawasiliano?package=${encodeURIComponent(service.targetPackage)}`}
                 className="inline-flex items-center gap-2 text-sm font-bold text-white group-hover:text-blue-400 transition"
               >
-                <span>{isEn ? 'Select This Service' : 'Chagua Huduma Hii'}</span>
+                <span>{isEn ? 'Request This Service' : 'Omba Huduma Hii'}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           ))}
         </div>
       </section>
-      {/* 4. INTERACTIVE SOLUTIONS SHOWCASE */}
+      {/* 4. INTERACTIVE SOLUTIONS SHOWCASE (INCLUDING LIVE AURA.OR.TZ) */}
       <section className="bg-slate-900/50 border-y border-slate-900 py-20">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
             <span className="text-emerald-400 font-bold text-sm uppercase tracking-wider">
-              {isEn ? 'Our Solutions' : 'Suluhisho Zetu'}
+              {isEn ? 'Live Projects & Solutions' : 'Miradi Iliyo Hewani & Suluhisho Zetu'}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-              {isEn ? 'See How We Simplify Operations' : 'Tazama Jinsi Tunavyorahisisha Kazi'}
+              {isEn ? 'Real Systems Running in Production' : 'Mifumo Halisi Inayofanya Kazi Hewani'}
             </h2>
           </div>
 
@@ -341,7 +394,14 @@ export default function Home() {
                       : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
                   }`}
                 >
-                  <span className="text-xs font-bold text-blue-400 uppercase">{item.badge}</span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-blue-400 uppercase">{item.badge}</span>
+                    {item.liveUrl && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400">
+                        <Radio className="w-3 h-3 animate-pulse" /> LIVE
+                      </span>
+                    )}
+                  </div>
                   <h3 className="text-lg font-bold text-white mt-1">{item.title}</h3>
                 </button>
               ))}
@@ -370,11 +430,23 @@ export default function Home() {
               </div>
 
               <div className="flex flex-wrap gap-4">
+                {showcaseItems[activeShowcase].liveUrl && (
+                  <a
+                    href={showcaseItems[activeShowcase].liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl transition inline-flex items-center gap-2 text-sm shadow-lg"
+                  >
+                    <span>{isEn ? 'Visit Live Site (aura.or.tz)' : 'Tembelea Tovuti Live (aura.or.tz)'}</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+
                 <Link
-                  href={showcaseItems[activeShowcase].link}
+                  href={showcaseItems[activeShowcase].internalLink}
                   className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3.5 rounded-xl transition inline-flex items-center gap-2 text-sm"
                 >
-                  <span>{isEn ? 'Explore This Solution' : 'Angalia Suluhisho Hili'}</span>
+                  <span>{isEn ? 'View Project Details' : 'Ona Maelezo ya Miradi'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -383,19 +455,178 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. WHY CHOOSE US */}
+      {/* 5. FEATURED WEBSITE PACKAGES (CONNECTED TO SERVICES.JS) */}
       <section className="max-w-7xl mx-auto px-4 py-20">
         <div className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
-            {isEn ? 'Why Businesses Choose Us' : 'Kwa Nini Wafanyabiashara Wanatuchagua?'}
+          <span className="text-blue-400 font-bold text-sm uppercase tracking-wider">
+            {isEn ? 'Transparent Pricing' : 'Bei Zetu Za Uwazi'}
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">
+            {isEn ? 'Popular Website Packages' : 'Vifurushi Vikuu Vya Tovuti'}
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
+          <p className="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
             {isEn
-              ? 'We do not just build a website and leave; we become your technology partner to ensure you get real clients.'
-              : 'Hatukutengenezei tovuti tu na kukuacha; tunakuwa mshirika wako wa teknolojia kuhakikisha unapata wateja.'}
+              ? 'Every website package includes a free 1-year domain (.co.tz / .com), corporate emails, and Google Maps setup.'
+              : 'Kila kifurushi cha tovuti kinajumuisha Domain (.co.tz / .com) mwaka 1 bure, email za kiofisi, na usajili wa Google Maps.'}
           </p>
         </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          {featuredPackages.map((pkg) => {
+            const content = pkg[currentLang];
+            return (
+              <div
+                key={pkg.id}
+                className={`rounded-3xl p-8 border flex flex-col justify-between relative ${
+                  pkg.highlight
+                    ? 'bg-gradient-to-b from-slate-900 via-slate-900 to-blue-950/30 border-blue-500 shadow-2xl shadow-blue-950/50'
+                    : 'bg-slate-900/60 border-slate-800'
+                }`}
+              >
+                {pkg.highlight && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-blue-600 to-emerald-500 text-white text-xs font-extrabold px-4 py-1 rounded-full uppercase tracking-wider whitespace-nowrap">
+                    {isEn ? '★ Most Popular' : '★ Inayopendwa Zaidi'}
+                  </div>
+                )}
+
+                <div>
+                  <h3 className="text-xl font-bold text-white mb-2">{pkg.name}</h3>
+                  <p className="text-slate-400 text-xs mb-5 leading-relaxed">{content.desc}</p>
+
+                  <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 mb-6">
+                    <div className="text-2xl sm:text-3xl font-extrabold text-white">{pkg.price}</div>
+                    <div className="flex items-center justify-between text-xs text-slate-400 mt-1">
+                      <span>{content.period}</span>
+                      <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5" /> {content.delivery}
+                      </span>
+                    </div>
+                  </div>
+
+                  <ul className="space-y-2.5 mb-8">
+                    {content.features.slice(0, 4).map((feat, i) => (
+                      <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link
+                  href={`/mawasiliano?package=${encodeURIComponent(pkg.name)}`}
+                  className={`w-full py-3.5 px-4 rounded-xl font-bold text-sm text-center transition flex items-center justify-center gap-2 ${
+                    pkg.highlight
+                      ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-lg'
+                      : 'bg-slate-800 hover:bg-slate-700 text-white'
+                  }`}
+                >
+                  <span>{isEn ? 'Select Package' : 'Chagua Kifurushi'}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="text-center mt-10">
+          <Link
+            href="/huduma"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sm font-bold text-blue-400 transition"
+          >
+            <span>
+              {isEn
+                ? 'See All 9 Services (AI Bots, FinTech, Cloud VPS & IT)'
+                : 'Ona Huduma Zote 9 (AI Bots, FinTech, Cloud VPS & IT)'}
+            </span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+      {/* 6. BEFORE VS AFTER (PROBLEM VS SOLUTION) */}
+      <section className="bg-slate-900/40 border-y border-slate-900 py-20">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
+              {isEn ? 'Why Upgrade Your Business System?' : 'Kwa Nini Uboreshe Mfumo wa Biashara Yako?'}
+            </h2>
+            <p className="text-slate-400 text-sm sm:text-base">
+              {isEn
+                ? 'See the difference between running manually and operating with Vifani Digital.'
+                : 'Ona tofauti kati ya kuendesha biashara kizamani na kutumia mifumo ya Vifani Digital.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-slate-950/90 border border-red-900/40 rounded-3xl p-8">
+              <h3 className="text-lg font-bold text-red-400 mb-5">
+                {isEn ? 'Without a Digital System' : 'Bila Mfumo wa Kidijitali'}
+              </h3>
+              <ul className="space-y-3.5 text-sm text-slate-400">
+                <li className="flex items-start gap-2.5">
+                  <XCircle className="w-5 h-5 text-red-500/80 shrink-0 mt-0.5" />
+                  <span>
+                    {isEn
+                      ? 'Customers search on Google Maps and find your competitors instead.'
+                      : 'Wateja wakitafuta huduma Google Maps wanawapata washindani wako.'}
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <XCircle className="w-5 h-5 text-red-500/80 shrink-0 mt-0.5" />
+                  <span>
+                    {isEn
+                      ? 'Using free @gmail.com addresses looks informal when applying for tenders.'
+                      : 'Kutumia email za bure (@gmail.com) kunapunguza uaminifu kwenye tenda kubwa.'}
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <XCircle className="w-5 h-5 text-red-500/80 shrink-0 mt-0.5" />
+                  <span>
+                    {isEn
+                      ? 'Slow manual replies on WhatsApp cause impatient buyers to leave.'
+                      : 'Kuchelewa kujibu meseji za WhatsApp kunafanya wateja waondoke.'}
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-slate-950/90 border border-emerald-700/40 rounded-3xl p-8">
+              <h3 className="text-lg font-bold text-emerald-400 mb-5">
+                {isEn ? 'With Vifani Digital' : 'Ukiwa na Vifani Digital'}
+              </h3>
+              <ul className="space-y-3.5 text-sm text-slate-300">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>
+                    {isEn
+                      ? 'Verified Google Business Profile & fast website that attracts local clients.'
+                      : 'Google Business Profile iliyohakikiwa na tovuti inayovutia wateja wapya.'}
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>
+                    {isEn
+                      ? 'Official corporate emails (@yourcompany.co.tz) that win client trust.'
+                      : 'Barua pepe rasmi za kiofisi (@kampuniyako.co.tz) zinazoongeza heshima.'}
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>
+                    {isEn
+                      ? '24/7 AI Chatbot & M-Pesa/AzamPay automation that closes sales automatically.'
+                      : 'AI Chatbot na malipo ya M-Pesa/AzamPay yanayokamilisha mauzo saa 24.'}
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. WHY CHOOSE US */}
+      <section className="max-w-7xl mx-auto px-4 py-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="bg-slate-900/50 border border-slate-800 p-8 rounded-3xl">
             <div className="w-12 h-12 bg-blue-950 border border-blue-800 rounded-2xl flex items-center justify-center text-blue-400 mb-6">
@@ -406,8 +637,8 @@ export default function Home() {
             </h3>
             <p className="text-slate-400 text-sm leading-relaxed">
               {isEn
-                ? 'We use modern frameworks (Next.js) so your website loads fast even on slow connections and ranks higher on Google.'
-                : 'Tunatumia teknolojia ya kisasa (Next.js) inayofanya tovuti yako ifunguke haraka hata kwenye mtandao wenye kasi ndogo na kupanda juu kwenye Google.'}
+                ? 'Built with modern Next.js technology so your website loads fast even on mobile networks and ranks higher on Google.'
+                : 'Tunatumia teknolojia ya kisasa (Next.js) inayofanya tovuti yako ifunguke haraka hata kwenye mtandao wenye kasi ndogo na kupanda juu Google.'}
             </p>
           </div>
 
@@ -420,8 +651,8 @@ export default function Home() {
             </h3>
             <p className="text-slate-400 text-sm leading-relaxed">
               {isEn
-                ? 'No need to hire separate vendors for Domains, Emails, Websites, Mobile Money APIs, and IT Support. We handle everything.'
-                : 'Huna haja ya kutafuta watu tofauti wa Domain, Email, Tovuti, Malipo ya Simu, na IT Support. Tunamaliza kila kitu chini ya paa moja.'}
+                ? 'Domains, Corporate Emails, Websites, AI Bots, Mobile Money APIs, and Cloud VPS—all managed by one dedicated team.'
+                : 'Domain, Email za Kiofisi, Tovuti, AI Bots, Malipo ya Simu, na Cloud VPS—vyote vinakamilishwa sehemu moja.'}
             </p>
           </div>
 
@@ -434,49 +665,15 @@ export default function Home() {
             </h3>
             <p className="text-slate-400 text-sm leading-relaxed">
               {isEn
-                ? 'Every page includes direct WhatsApp buttons, smart quote forms, and Google Profile optimization to turn visitors into paying customers.'
-                : 'Kila ukurasa tunaounda umewekewa vitufe vya WhatsApp, fomu za haraka, na Google Profile ili kumgeuza mtembeleaji kuwa mteja wako.'}
+                ? 'Every page includes direct WhatsApp actions, smart booking forms, and local SEO to turn visitors into real revenue.'
+                : 'Kila ukurasa umewekewa vitufe vya WhatsApp, fomu za haraka, na Local SEO ili kumgeuza mtembeleaji kuwa mteja.'}
             </p>
           </div>
         </div>
       </section>
-      {/* 6. CLIENT TESTIMONIALS */}
-      <section className="bg-slate-900/40 border-y border-slate-900 py-20">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-14">
-            <span className="text-amber-400 font-bold text-sm uppercase tracking-wider">
-              {isEn ? 'Client Testimonials' : 'Shuhuda za Wateja'}
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-              {isEn ? 'What Our Clients Say' : 'Wanaofanya Kazi Nasi Wanasema Nini?'}
-            </h2>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t, idx) => (
-              <div key={idx} className="bg-slate-950 border border-slate-800 p-8 rounded-3xl flex flex-col justify-between">
-                <div>
-                  <div className="flex gap-1 text-amber-400 mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400" />
-                    ))}
-                  </div>
-                  <p className="text-slate-300 text-sm leading-relaxed italic mb-6">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="border-t border-slate-900 pt-4">
-                  <div className="font-bold text-white text-sm">{t.name}</div>
-                  <div className="text-xs text-slate-500 mt-0.5">{t.role}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. FINAL CTA */}
-      <section className="max-w-6xl mx-auto px-4 py-20">
+      {/* 8. FINAL CTA */}
+      <section className="max-w-6xl mx-auto px-4 pb-20">
         <div className="relative overflow-hidden bg-gradient-to-br from-blue-900/50 via-slate-900 to-emerald-900/30 border border-blue-700/40 rounded-3xl p-10 sm:p-16 text-center shadow-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 text-xs font-bold text-emerald-300 bg-emerald-950/70 border border-emerald-700/50 rounded-full">
             <Sparkles className="w-3.5 h-3.5" />

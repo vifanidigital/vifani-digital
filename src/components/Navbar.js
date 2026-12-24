@@ -14,6 +14,7 @@ import {
   CreditCard,
   MailCheck,
   Wifi,
+  Bot,
   ArrowRight,
   PhoneCall,
   MapPin,
@@ -49,26 +50,32 @@ export default function Navbar() {
   const serviceShortcuts = [
     {
       title: isEn ? 'Websites & E-Commerce' : 'Tovuti & E-Commerce',
-      desc: isEn ? 'Modern websites for Companies & Schools' : 'Tovuti za kisasa, Shule & Maduka',
-      href: '/mawasiliano?package=Business%20Pro%20Website&price=TZS%20450%2C000',
+      desc: isEn ? 'Modern websites for Companies, Schools & Stores' : 'Tovuti za kisasa, Shule & Maduka Mtandaoni',
+      href: `/mawasiliano?package=${encodeURIComponent('Business Pro Website')}`,
       icon: <Code2 className="w-5 h-5 text-blue-400" />,
+    },
+    {
+      title: isEn ? 'AI Chatbots & WhatsApp Bots' : 'AI Chatbots & WhatsApp Bots',
+      desc: isEn ? '24/7 automated customer replies in SW & EN' : 'Majibu ya kiotomatiki saa 24 (SW & EN)',
+      href: `/mawasiliano?package=${encodeURIComponent('AI Website Chatbot & Assistant')}`,
+      icon: <Bot className="w-5 h-5 text-cyan-400" />,
     },
     {
       title: isEn ? 'Systems & Mobile Money APIs' : 'Mifumo & Malipo ya Simu',
       desc: isEn ? 'M-Pesa, Mixx, AzamPay & Bulk SMS' : 'M-Pesa, Mixx, AzamPay & Bulk SMS',
-      href: '/mawasiliano?package=Custom%20System%20%26%20FinTech%20API&price=TZS%20900%2C000%2B',
+      href: `/mawasiliano?package=${encodeURIComponent('Custom System & FinTech API')}`,
       icon: <CreditCard className="w-5 h-5 text-emerald-400" />,
     },
     {
-      title: isEn ? 'Business Email & Maps' : 'Business Email & Maps',
-      desc: isEn ? 'Corporate emails & Google Profile' : 'Email za ofisi & Google Profile',
-      href: '/mawasiliano?package=Google%20Profile%20%26%20Business%20Email&price=TZS%2080%2C000',
+      title: isEn ? 'Business Email & Google Maps' : 'Business Email & Google Maps',
+      desc: isEn ? 'Corporate emails & Google Business Profile' : 'Email za kiofisi & Google Business Profile',
+      href: `/mawasiliano?package=${encodeURIComponent('Google Profile & Business Email')}`,
       icon: <MailCheck className="w-5 h-5 text-purple-400" />,
     },
     {
-      title: isEn ? 'IT Support & Wi-Fi Hotspot' : 'IT Support & Wi-Fi Hotspot',
-      desc: isEn ? 'Wi-Fi voucher billing & CCTV setup' : 'Kuuza Wi-Fi kwa vocha & CCTV',
-      href: '/mawasiliano?package=IT%20Support%20%26%20Wi-Fi%20Hotspot&price=TZS%20100%2C000%2B',
+      title: isEn ? 'IT Support, Cloud VPS & Wi-Fi' : 'IT Support, Cloud VPS & Wi-Fi',
+      desc: isEn ? 'Wi-Fi voucher billing, Linux VPS & CCTV' : 'Kuuza Wi-Fi kwa vocha, Linux VPS & CCTV',
+      href: `/mawasiliano?package=${encodeURIComponent('IT Support & Wi-Fi Hotspot')}`,
       icon: <Wifi className="w-5 h-5 text-amber-400" />,
     },
   ];
@@ -166,13 +173,13 @@ export default function Navbar() {
                     </Link>
 
                     {dropdownOpen && (
-                      <div className="absolute left-0 top-full pt-2 w-[460px] z-50">
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-2xl shadow-black/80 grid grid-cols-1 gap-2">
+                      <div className="absolute left-0 top-full pt-2 w-[470px] z-50">
+                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-2xl shadow-black/80 grid grid-cols-1 gap-1.5">
                           {serviceShortcuts.map((item, idx) => (
                             <Link
                               key={idx}
                               href={item.href}
-                              className="flex items-start gap-3.5 p-3 rounded-xl hover:bg-slate-800/80 transition group"
+                              className="flex items-start gap-3.5 p-2.5 rounded-xl hover:bg-slate-800/80 transition group"
                             >
                               <div className="p-2.5 bg-slate-950 border border-slate-800 rounded-xl group-hover:border-blue-500/40 transition">
                                 {item.icon}
@@ -193,7 +200,7 @@ export default function Navbar() {
                               className="w-full py-2.5 px-3 rounded-xl bg-blue-600/15 hover:bg-blue-600/25 text-blue-400 text-xs font-bold flex items-center justify-center gap-1.5 transition"
                             >
                               <span>
-                                {isEn ? 'View All Packages & Pricing' : 'Angalia Vifurushi Vyote na Bei Zake'}
+                                {isEn ? 'View All 9 Packages & Pricing' : 'Angalia Vifurushi Vyote 9 na Bei Zake'}
                               </span>
                               <ArrowRight className="w-3.5 h-3.5" />
                             </Link>
@@ -222,7 +229,6 @@ export default function Navbar() {
           </div>
           {/* Right Action Buttons + Language Switcher */}
           <div className="flex items-center gap-2 sm:gap-2.5">
-            {/* SW | EN Toggle Pill */}
             <div className="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1 text-xs font-bold">
               <button
                 type="button"

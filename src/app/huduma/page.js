@@ -1,10 +1,10 @@
-
 'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import { useLanguage } from '@/context/LanguageContext';
+import { servicesData } from '@/lib/services';
 import {
   CheckCircle2,
   XCircle,
@@ -23,7 +23,8 @@ import {
 export default function HudumaPage() {
   const [activeTab, setActiveTab] = useState('all');
   const { lang } = useLanguage();
-  const isEn = lang === 'en';
+  const currentLang = lang === 'en' ? 'en' : 'sw';
+  const isEn = currentLang === 'en';
 
   const whatsappCustomQuoteUrl = getWhatsAppUrl(
     isEn
@@ -31,332 +32,24 @@ export default function HudumaPage() {
       : 'Habari Vifani Digital! Nahitaji makadirio ya bei (Quotation) kwa ajili ya mradi wangu.'
   );
 
-  const packages = [
-    {
-      name: 'Starter Landing Page',
-      category: 'web',
-      price: 'TZS 180,000',
-      period: isEn ? 'One-time payment' : 'Malipo ya mara moja',
-      delivery: isEn ? '2 - 3 Days' : 'Siku 2 - 3',
-      desc: isEn
-        ? 'A modern single-page website for online visibility and receiving client inquiries directly via WhatsApp.'
-        : 'Tovuti ya ukurasa mmoja wa kisasa kwa ajili ya kujitangaza na kupokea wateja WhatsApp.',
-      features: isEn
-        ? [
-            'Modern Single-Page Design (Mobile Responsive)',
-            'Domain Registration (.co.tz / .com) for 1 Year',
-            '3 Corporate Business Emails (@company.co.tz)',
-            'WhatsApp Direct Button & Contact Form',
-            'Free Google Business Profile (Maps) Setup',
-            'Free SSL Security Certificate (HTTPS)',
-          ]
-        : [
-            'Ukurasa mmoja wa kisasa (Mobile Responsive)',
-            'Usajili wa Domain (.co.tz / .com) mwaka 1',
-            'Business Emails 3 za kiofisi (@kampuni.co.tz)',
-            'Kitufe cha WhatsApp Direct & Fomu ya Mawasiliano',
-            'Usajili wa Google Business Profile (Maps) bure',
-            'Cheti cha Usalama (SSL / HTTPS) bure',
-          ],
-      highlight: false,
-    },
-    {
-      name: 'Business Pro Website',
-      category: 'web',
-      price: 'TZS 450,000',
-      period: isEn ? 'Starting from (Complete Bundle)' : 'Kuanzia (Kifurushi Kamili)',
-      delivery: isEn ? '4 - 7 Days' : 'Siku 4 - 7',
-      desc: isEn
-        ? 'A full multi-page corporate website for companies, schools, churches, or hotels with automated email replies.'
-        : 'Tovuti kamili ya kampuni, shule, kanisa, au hoteli yenye kurasa nyingi na mfumo wa email.',
-      features: isEn
-        ? [
-            '5 to 8 Modern Responsive Pages (Next.js / WordPress)',
-            '10 Corporate Business Emails (@company.co.tz)',
-            'Smart Contact Form with Auto-Reply Email',
-            'Local SEO Optimization to Rank on Google',
-            'Social Media & Google Maps Integration',
-            '3 Months Free Technical Support',
-          ]
-        : [
-            'Kurasa 5 hadi 8 za kisasa (Next.js / WordPress)',
-            'Business Emails 10 za kiofisi (@kampuni.co.tz)',
-            'Fomu ya mawasiliano yenye Auto-Reply Email',
-            'Local SEO kupatikana kirahisi kwenye Google',
-            'Kuunganishwa na Mitandao ya Kijamii & Google Maps',
-            'Msaada wa kiufundi (Support) miezi 3 bure',
-          ],
-      highlight: true,
-    },
-    {
-      name: 'E-Commerce & Online Store',
-      category: 'web',
-      price: 'TZS 650,000',
-      period: isEn ? 'Starting from' : 'Kuanzia',
-      delivery: isEn ? '7 - 12 Days' : 'Siku 7 - 12',
-      desc: isEn
-        ? 'A complete online store with product catalog management, order tracking, and mobile money payments.'
-        : 'Duka la mtandaoni lenye mfumo wa kuweka bidhaa, kusimamia oda, na kupokea malipo ya simu.',
-      features: isEn
-        ? [
-            'Unlimited Product Upload & Order Management',
-            'M-Pesa, Mixx by Yas & AzamPay Integration',
-            'Automated Receipts via Email & SMS',
-            'Admin Sales & Customer Analytics Dashboard',
-            'Hands-on Training to Manage Your Store',
-            '3 Months Free Technical Support',
-          ]
-        : [
-            'Mfumo wa kupakia bidhaa zisizo na kikomo',
-            'Malipo ya M-Pesa, Mixx by Yas & AzamPay',
-            'Risiti za kiotomatiki kwa Email & SMS',
-            'Dashboard ya kusimamia mauzo na wateja',
-            'Mafunzo ya jinsi ya kuendesha duka lako',
-            'Msaada wa kiufundi (Support) miezi 3 bure',
-          ],
-      highlight: false,
-    },
-    {
-      name: 'Google Profile & Business Email',
-      category: 'systems',
-      price: 'TZS 80,000',
-      period: isEn ? 'One-time payment' : 'Malipo ya mara moja',
-      delivery: isEn ? '24 Hours' : 'Masaa 24',
-      desc: isEn
-        ? 'Ideal for shops, clinics, and offices wanting to appear on Google Maps and use professional emails.'
-        : 'Kwa maduka, kliniki, na ofisi zinazotaka kuonekana Google Maps na kutumia email za kiofisi.',
-      features: isEn
-        ? [
-            'Google Business Profile Setup & Verification',
-            '3 Corporate Emails (@company.co.tz)',
-            'Domain Registration (.co.tz / .com) for 1 Year',
-            'Local SEO Guide to Get Customer Reviews',
-          ]
-        : [
-            'Usajili & Uhakiki wa Google Business Profile',
-            'Barua pepe 3 za kiofisi (@kampuni.co.tz)',
-            'Usajili wa Domain (.co.tz au .com) mwaka 1',
-            'Ushauri wa kupata Reviews za wateja',
-          ],
-      highlight: false,
-    },
-    {
-      name: 'Custom System & FinTech API',
-      category: 'systems',
-      price: 'TZS 900,000+',
-      period: isEn ? 'Based on system scope' : 'Kulingana na ukubwa wa mfumo',
-      delivery: isEn ? '2 - 4 Weeks' : 'Wiki 2 - 4',
-      desc: isEn
-        ? 'Custom management systems for schools, Vikoba, or integrating mobile money & SMS APIs into existing apps.'
-        : 'Mifumo maalum ya usimamizi wa shule, vikoba, au kuunganisha malipo ya simu kwenye mfumo wako.',
-      features: isEn
-        ? [
-            'School, Vikoba, SACCOS, or POS Systems',
-            'Mobile Money Push (USSD/STK) Integration',
-            'Bulk SMS Integration (NextSMS / Africa’s Talking)',
-            'Admin Dashboard & Financial Reports',
-            'Dedicated Cloud VPS & Daily Backups',
-          ]
-        : [
-            'Mifumo ya Shule, Vikoba, SACCOS au Duka (POS)',
-            'Mobile Money Push (USSD/STK) Integration',
-            'Bulk SMS Integration (NextSMS / Africa’s Talking)',
-            'Dashboard ya Admin na Ripoti za Fedha',
-            'Seva imara (Ubuntu VPS) na Backups za kila siku',
-          ],
-      highlight: false,
-    },
-    {
-      name: 'IT Support & Wi-Fi Hotspot',
-      category: 'systems',
-      price: 'TZS 100,000+',
-      period: isEn ? 'Per project / Monthly retainer' : 'Kwa mradi / Mkataba wa mwezi',
-      delivery: isEn ? 'Fast Dispatch' : 'Huduma ya Haraka',
-      desc: isEn
-        ? 'Office technical support, networking, CCTV cameras, and voucher-based Wi-Fi hotspot billing systems.'
-        : 'Huduma za kiufundi za ofisi, mitandao, kamera za ulinzi, na mifumo ya kuuza Wi-Fi kwa vocha.',
-      features: isEn
-        ? [
-            'MikroTik Hotspot Billing (Sell Wi-Fi via Vouchers)',
-            'CCTV IP Camera Installation & Networking',
-            'Computer, Windows & Printer Troubleshooting',
-            'Monthly IT Maintenance Retainer Contracts',
-          ]
-        : [
-            'MikroTik Hotspot Billing (Kuuza Wi-Fi kwa vocha)',
-            'Ufungaji wa CCTV IP Cameras & Networking',
-            'Matengenezo ya Kompyuta, Windows & Printers',
-            'Mkataba wa usaidizi wa IT kila mwezi (Retainer)',
-          ],
-      highlight: false,
-    },
-            {
-      name: 'AI Website Chatbot & Assistant',
-      category: 'systems',
-      price: 'TZS 250,000',
-      period: isEn ? 'Setup + TZS 50,000/mo AI Care' : 'Ufungaji + TZS 50,000/mwezi (AI)',
-      delivery: isEn ? '2 - 3 Days' : 'Siku 2 - 3',
-      desc: isEn
-        ? 'Integrate a smart 24/7 AI Assistant into your website trained on your business info to answer customers in Swahili & English.'
-        : 'Unganisha tovuti yako na msaidizi wa AI anayejibu maswali ya wateja saa 24 (Kiswahili & Kiingereza) kwa kutumia taarifa za biashara yako.',
-      features: isEn
-        ? [
-            'Custom AI Trained on Your Prices, FAQs & Services',
-            '24/7 Instant Replies in Swahili & English',
-            'Lead Capture & Direct Handoff to WhatsApp',
-            'Works on Any Website (Next.js, WordPress, HTML)',
-          ]
-        : [
-            'AI Inayofunzwa Bei, Huduma & Taarifa za Kampuni Yako',
-            'Inajibu Wateja Saa 24 kwa Kiswahili na Kiingereza',
-            'Inakusanya Namba za Wateja & Kuwapeleka WhatsApp',
-            'Inafanya Kazi Kwenye Tovuti Yoyote (Next.js, WordPress)',
-          ],
-      highlight: false,
-    },
-    {
-      name: 'WhatsApp Business Automation Bot',
-      category: 'systems',
-      price: 'TZS 200,000',
-      period: isEn ? 'Setup + TZS 40,000/mo' : 'Ufungaji + TZS 40,000/mwezi',
-      delivery: isEn ? '2 - 4 Days' : 'Siku 2 - 4',
-      desc: isEn
-        ? 'Automate your company WhatsApp to reply instantly with menus, prices, order tracking, and automated customer notifications.'
-        : 'Geuza WhatsApp ya biashara yako iwe mfumo unaojibu wateja papo hapo, kutoa orodha ya bei, na kutuma taarifa kiotomatiki.',
-      features: isEn
-        ? [
-            '24/7 Automated Menu & Instant Price Replies',
-            'Bulk WhatsApp Campaign & Notification Setup',
-            'Integration with Your Website or Payment System',
-            'Multi-Agent Support on One Business Number',
-          ]
-        : [
-            'Menyu ya Kiotomatiki & Majibu ya Bei Saa 24',
-            'Mfumo wa Kutuma Taarifa kwa Wateja Wengi (Broadcast)',
-            'Kuunganishwa na Tovuti au Mfumo Wako wa Malipo',
-            'Wahudumu Wengi Kutumia Namba Moja ya Kampuni',
-          ],
-      highlight: false,
-    },
-    {
-      name: 'Cloud VPS & Server Management',
-      category: 'systems',
-      price: 'TZS 150,000',
-      period: isEn ? 'Setup + TZS 60,000/mo Care' : 'Ufungaji + TZS 60,000/mwezi',
-      delivery: isEn ? '24 Hours' : 'Masaa 24',
-      desc: isEn
-        ? 'Professional Linux VPS deployment, SSL security hardening, database optimization, and automated daily cloud backups.'
-        : 'Usanidi wa seva za kisasa (Linux VPS), ulinzi mkali (Firewall & SSL), na mfumo wa kuhifadhi nakala (Automated Daily Backups).',
-      features: isEn
-        ? [
-            'Ubuntu/Linux VPS Setup (Node.js, PHP, Docker)',
-            'Firewall Security & Auto-Renewing SSL Certificates',
-            'Automated Daily Off-Site Database Backups',
-            '24/7 Server Uptime Monitoring & Optimization',
-          ]
-        : [
-            'Usanidi wa Seva za Linux (Node.js, PHP, AzuraCast)',
-            'Ulinzi wa Firewall & Vyeti vya Usalama (SSL)',
-            'Uhifadhi wa Nakala za Data Kila Siku (Auto Backups)',
-            'Ufuatiliaji wa Kasi na Usalama wa Seva Saa 24',
-          ],
-      highlight: false,
-    },
-  ];
   const filteredPackages =
-    activeTab === 'all' ? packages : packages.filter((pkg) => pkg.category === activeTab);
+    activeTab === 'all'
+      ? servicesData.packages
+      : servicesData.packages.filter((pkg) => pkg.category === activeTab);
 
-  const comparisonRows = [
-    {
-      feature: isEn ? 'Number of Pages' : 'Idadi ya Kurasa',
-      starter: isEn ? '1 Page' : 'Ukurasa 1',
-      pro: isEn ? '5 - 8 Pages' : 'Kurasa 5 - 8',
-      ecom: isEn ? '10+ Pages & Store' : 'Kurasa 10+ & Duka',
-    },
-    {
-      feature: isEn ? 'Free Domain (.co.tz / .com) 1 Year' : 'Domain (.co.tz / .com) Bure Mwaka 1',
-      starter: true,
-      pro: true,
-      ecom: true,
-    },
-    {
-      feature: isEn ? 'Business Emails (@yourcompany)' : 'Business Emails (@kampuniyako)',
-      starter: '3 Emails',
-      pro: '10 Emails',
-      ecom: '15 Emails',
-    },
-    {
-      feature: isEn ? 'Google Business Profile Setup' : 'Google Business Profile Setup',
-      starter: true,
-      pro: true,
-      ecom: true,
-    },
-    {
-      feature: isEn ? 'WhatsApp Direct & Contact Form' : 'WhatsApp Direct & Contact Form',
-      starter: true,
-      pro: true,
-      ecom: true,
-    },
-    {
-      feature: isEn ? 'Auto-Reply Email to Clients' : 'Auto-Reply Email kwa Wateja',
-      starter: false,
-      pro: true,
-      ecom: true,
-    },
-    {
-      feature: isEn ? 'M-Pesa / Mixx / AzamPay Payments' : 'Malipo ya M-Pesa / Mixx / AzamPay',
-      starter: false,
-      pro: isEn ? 'Optional (Add-on)' : 'Hiari (Add-on)',
-      ecom: true,
-    },
-    {
-      feature: isEn ? 'Product & Order Admin Dashboard' : 'Mfumo wa Kusimamia Bidhaa (Admin)',
-      starter: false,
-      pro: false,
-      ecom: true,
-    },
-    {
-      feature: isEn ? 'Free Technical Support' : 'Msaada wa Kiufundi (Free Support)',
-      starter: isEn ? '1 Month' : 'Mwezi 1',
-      pro: isEn ? '3 Months' : 'Miezi 3',
-      ecom: isEn ? '3 Months' : 'Miezi 3',
-    },
-  ];
-
-  const addons = [
-    {
-      title: isEn ? 'Domain Registration (.co.tz / .com)' : 'Usajili wa Domain (.co.tz / .com)',
-      price: isEn ? 'TZS 35,000 / year' : 'TZS 35,000 / mwaka',
-      desc: isEn
-        ? 'Your official online business address registered under your full ownership.'
-        : 'Jina rasmi la biashara yako mtandaoni linalosajiliwa kwa umiliki wako.',
-      icon: <Globe className="w-6 h-6 text-blue-400" />,
-    },
-    {
-      title: 'Bulk SMS Integration',
-      price: 'TZS 120,000 (Setup)',
-      desc: isEn
-        ? 'Send automated SMS alerts and receipts with your company Sender ID.'
-        : 'Tuma SMS zenye jina la kampuni yako (Sender ID) kwa wateja wako kiotomatiki.',
-      icon: <MessageSquare className="w-6 h-6 text-emerald-400" />,
-    },
-    {
-      title: 'Cloud VPS Hosting & SSL',
-      price: isEn ? 'TZS 150,000 / year' : 'TZS 150,000 / mwaka',
-      desc: isEn
-        ? 'High-speed, secure cloud server hosting for your websites and systems.'
-        : 'Uhifadhi wa tovuti na mifumo yako kwenye seva zenye kasi na usalama wa hali ya juu.',
-      icon: <Server className="w-6 h-6 text-purple-400" />,
-    },
-    {
-      title: isEn ? 'Monthly Care & Maintenance' : 'Matengenezo ya Kila Mwezi (Care Plan)',
-      price: isEn ? 'TZS 50,000 / month' : 'TZS 50,000 / mwezi',
-      desc: isEn
-        ? 'Content updates, security monitoring, backups, and ongoing technical support.'
-        : 'Maboresho ya maudhui, ulinzi wa tovuti, backups, na usaidizi wa kiufundi muda wote.',
-      icon: <Wrench className="w-6 h-6 text-amber-400" />,
-    },
-  ];
+  const renderAddonIcon = (type) => {
+    switch (type) {
+      case 'globe':
+        return <Globe className="w-6 h-6 text-blue-400" />;
+      case 'message':
+        return <MessageSquare className="w-6 h-6 text-emerald-400" />;
+      case 'server':
+        return <Server className="w-6 h-6 text-purple-400" />;
+      case 'wrench':
+      default:
+        return <Wrench className="w-6 h-6 text-amber-400" />;
+    }
+  };
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
@@ -402,7 +95,9 @@ export default function HudumaPage() {
               activeTab === 'all' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
             }`}
           >
-            {isEn ? 'All Services (9)' : 'Huduma Zote (9)'}
+            {isEn
+              ? `All Services (${servicesData.packages.length})`
+              : `Huduma Zote (${servicesData.packages.length})`}
           </button>
           <button
             type="button"
@@ -427,12 +122,13 @@ export default function HudumaPage() {
       {/* 2. Pricing Cards Grid */}
       <section className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-          {filteredPackages.map((pkg, idx) => {
+          {filteredPackages.map((pkg) => {
+            const content = pkg[currentLang];
             const bookingUrl = `/mawasiliano?package=${encodeURIComponent(pkg.name)}&price=${encodeURIComponent(pkg.price)}`;
 
             return (
               <div
-                key={idx}
+                key={pkg.id}
                 className={`rounded-3xl p-8 border flex flex-col justify-between transition duration-300 relative ${
                   pkg.highlight
                     ? 'bg-gradient-to-b from-slate-900 via-slate-900 to-blue-950/30 border-blue-500 shadow-2xl shadow-blue-950/50 lg:-translate-y-3 hover:lg:-translate-y-4'
@@ -447,20 +143,20 @@ export default function HudumaPage() {
 
                 <div>
                   <h2 className="text-2xl font-bold text-white mb-2">{pkg.name}</h2>
-                  <p className="text-slate-400 text-sm mb-6 leading-relaxed">{pkg.desc}</p>
+                  <p className="text-slate-400 text-sm mb-6 leading-relaxed">{content.desc}</p>
 
                   <div className="bg-slate-950/80 border border-slate-800/80 rounded-2xl p-4 mb-6">
                     <div className="text-3xl font-extrabold text-white">{pkg.price}</div>
                     <div className="flex items-center justify-between text-xs text-slate-400 mt-1.5">
-                      <span>{pkg.period}</span>
+                      <span>{content.period}</span>
                       <span className="text-emerald-400 font-semibold flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" /> {pkg.delivery}
+                        <Clock className="w-3.5 h-3.5" /> {content.delivery}
                       </span>
                     </div>
                   </div>
 
                   <ul className="space-y-3 mb-8">
-                    {pkg.features.map((feat, i) => (
+                    {content.features.map((feat, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-sm text-slate-300">
                         <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                         <span>{feat}</span>
@@ -564,44 +260,47 @@ export default function HudumaPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/70 text-sm">
-              {comparisonRows.map((row, i) => (
-                <tr key={i} className="hover:bg-slate-900/40">
-                  <td className="p-4 text-slate-300 font-medium">{row.feature}</td>
-                  <td className="p-4 text-center text-slate-400">
-                    {typeof row.starter === 'boolean' ? (
-                      row.starter ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" />
+              {servicesData.comparisonRows.map((item, i) => {
+                const row = item[currentLang];
+                return (
+                  <tr key={i} className="hover:bg-slate-900/40">
+                    <td className="p-4 text-slate-300 font-medium">{row.feature}</td>
+                    <td className="p-4 text-center text-slate-400">
+                      {typeof row.starter === 'boolean' ? (
+                        row.starter ? (
+                          <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" />
+                        ) : (
+                          <XCircle className="w-5 h-5 text-slate-600 mx-auto" />
+                        )
                       ) : (
-                        <XCircle className="w-5 h-5 text-slate-600 mx-auto" />
-                      )
-                    ) : (
-                      row.starter
-                    )}
-                  </td>
-                  <td className="p-4 text-center text-white font-semibold bg-blue-950/10">
-                    {typeof row.pro === 'boolean' ? (
-                      row.pro ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" />
+                        row.starter
+                      )}
+                    </td>
+                    <td className="p-4 text-center text-white font-semibold bg-blue-950/10">
+                      {typeof row.pro === 'boolean' ? (
+                        row.pro ? (
+                          <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" />
+                        ) : (
+                          <XCircle className="w-5 h-5 text-slate-600 mx-auto" />
+                        )
                       ) : (
-                        <XCircle className="w-5 h-5 text-slate-600 mx-auto" />
-                      )
-                    ) : (
-                      row.pro
-                    )}
-                  </td>
-                  <td className="p-4 text-center text-slate-300">
-                    {typeof row.ecom === 'boolean' ? (
-                      row.ecom ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" />
+                        row.pro
+                      )}
+                    </td>
+                    <td className="p-4 text-center text-slate-300">
+                      {typeof row.ecom === 'boolean' ? (
+                        row.ecom ? (
+                          <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" />
+                        ) : (
+                          <XCircle className="w-5 h-5 text-slate-600 mx-auto" />
+                        )
                       ) : (
-                        <XCircle className="w-5 h-5 text-slate-600 mx-auto" />
-                      )
-                    ) : (
-                      row.ecom
-                    )}
-                  </td>
-                </tr>
-              ))}
+                        row.ecom
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -621,16 +320,19 @@ export default function HudumaPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {addons.map((item, idx) => (
-            <div key={idx} className="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl">
-              <div className="w-12 h-12 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-center mb-4">
-                {item.icon}
+          {servicesData.addons.map((addon) => {
+            const content = addon[currentLang];
+            return (
+              <div key={addon.id} className="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl">
+                <div className="w-12 h-12 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-center mb-4">
+                  {renderAddonIcon(addon.iconType)}
+                </div>
+                <h3 className="font-bold text-white mb-1">{content.title}</h3>
+                <p className="text-blue-400 text-sm font-bold mb-3">{content.price}</p>
+                <p className="text-xs text-slate-400 leading-relaxed">{content.desc}</p>
               </div>
-              <h3 className="font-bold text-white mb-1">{item.title}</h3>
-              <p className="text-blue-400 text-sm font-bold mb-3">{item.price}</p>
-              <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

@@ -5,6 +5,12 @@ import { useSearchParams } from 'next/navigation';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import { useLanguage } from '@/context/LanguageContext';
 import {
+  servicesData,
+  EXTRA_CONTACT_SERVICES,
+  sanitizeServiceParam,
+  getServiceByName,
+} from '@/lib/services';
+import {
   Send,
   AlertCircle,
   MessageCircle,
@@ -17,67 +23,38 @@ import {
   RotateCcw,
 } from 'lucide-react';
 
-const SERVICE_TEMPLATES = {
-  'Business Pro Website': {
-    sw: 'Habari Vifani Digital, nahitaji kutengenezewa Business Pro Website (TZS 450,000) yenye barua pepe za kiofisi. Jina la kampuni/taasisi yangu ni: ',
-    en: 'Hello Vifani Digital, I would like a Business Pro Website (TZS 450,000) with corporate emails. My company/institution name is: ',
-  },
-  'Starter Landing Page': {
-    sw: 'Habari Vifani Digital, nahitaji Starter Landing Page (TZS 180,000) kwa ajili ya kujitangaza mtandaoni. Biashara yangu inahusu: ',
-    en: 'Hello Vifani Digital, I would like a Starter Landing Page (TZS 180,000) for online visibility. My business deals with: ',
-  },
-  'E-Commerce & Online Store': {
-    sw: 'Habari Vifani Digital, nahitaji duka la mtandaoni (E-Commerce - TZS 650,000) lenye mfumo wa malipo ya simu. Bidhaa ninazouza ni: ',
-    en: 'Hello Vifani Digital, I need an E-Commerce Online Store (TZS 650,000) with mobile money payment integration. The products I sell are: ',
-  },
-  'Google Profile & Business Email': {
-    sw: 'Habari Vifani Digital, nahitaji kusajiliwa Google Business Profile na kutengenezewa Business Emails (TZS 80,000). Ofisi/duka langu lipo: ',
-    en: 'Hello Vifani Digital, I need Google Business Profile registration and Corporate Business Emails (TZS 80,000). My office/shop is located in: ',
-  },
-  'Matumizi ya Vifani Jamii (Vikoba SaaS)': {
-    sw: 'Habari Vifani Digital, tunahitaji kusajili kikundi chetu kwenye mfumo wa Vifani Jamii kwa makubaliano. Idadi ya wanachama wetu ni takriban: ',
-    en: 'Hello Vifani Digital, we would like to register our group on the Vifani Jamii platform under flexible terms. Our approximate member count is: ',
-  },
-  'Matumizi ya Mfumo wa Wi-Fi (Hotspot SaaS)': {
-    sw: 'Habari Vifani Digital, nahitaji kutumia mfumo wenu wa kuuza Wi-Fi kwa vocha (Hotspot Billing) kwa makubaliano. Eneo langu lipo: ',
-    en: 'Hello Vifani Digital, I would like to use your voucher-based Wi-Fi Hotspot Billing system under flexible terms. My location is: ',
-  },
-  'Custom System & FinTech API': {
-    sw: 'Habari Vifani Digital, nahitaji kutengenezewa mfumo maalum (Custom System) uliounganishwa na malipo ya simu/SMS. Lengo la mfumo huu ni: ',
-    en: 'Hello Vifani Digital, I need a Custom Software System integrated with mobile money/SMS APIs. The goal of this system is: ',
-  },
-  'IT Support & Wi-Fi Hotspot': {
-    sw: 'Habari Vifani Digital, nahitaji huduma za kiufundi za IT / Networking / CCTV. Maelezo ya tatizo au hitaji langu ni: ',
-    en: 'Hello Vifani Digital, I need technical IT Support / Networking / CCTV services. Details of my request are: ',
-  },
-  'Huduma Nyingine Maalum': {
-    sw: 'Habari Vifani Digital, nahitaji ushauri na huduma maalum kuhusu: ',
-    en: 'Hello Vifani Digital, I need consultation and custom service regarding: ',
-  },
-    'AI Website Chatbot & Assistant': {
-    sw: 'Habari Vifani Digital, nahitaji kuunganisha tovuti yangu na AI Chatbot (TZS 250,000 Setup) ili ijibu wateja wangu saa 24. Tovuti/biashara yangu ni: ',
-    en: 'Hello Vifani Digital, I would like to integrate an AI Website Chatbot (TZS 250,000 Setup) to answer customers 24/7. My website/business is: ',
-  },
-  'WhatsApp Business Automation Bot': {
-    sw: 'Habari Vifani Digital, nahitaji mfumo wa WhatsApp Business Automation Bot (TZS 200,000 Setup) kwa ajili ya kujibu wateja na kutuma taarifa kiotomatiki. Biashara yangu ni: ',
-    en: 'Hello Vifani Digital, I need a WhatsApp Business Automation Bot (TZS 200,000 Setup) for automated customer replies and notifications. My business is: ',
-  },
-  'Cloud VPS & Server Management': {
-    sw: 'Habari Vifani Digital, nahitaji huduma ya Cloud VPS Setup & Server Management (TZS 150,000 Setup). Maelezo ya mfumo au seva ninayohitaji ni: ',
-    en: 'Hello Vifani Digital, I need Cloud VPS Setup & Server Management (TZS 150,000 Setup). Details of my server/application requirements are: ',
-  },
-};
-
 function ContactFormContent() {
+  const [mounted, setMounted] = useState(false);
   const searchParams = useSearchParams();
-  const selectedPackage = searchParams.get('package');
-  const selectedPrice = searchParams.get('price');
   const { lang } = useLanguage();
   const isEn = lang === 'en';
 
+  const rawPackage = sanitizeServiceParam(searchParams.get('package'));
+  const matchedPkg = getServiceByName(rawPackage);
+  const matchedExtra = EXTRA_CONTACT_SERVICES.find(
+    (item) => item.name.toLowerCase() === rawPackage.toLowerCase()
+  );
+
+  const validInitialService = matchedPkg
+    ? matchedPkg.name
+    : matchedExtra
+    ? matchedExtra.name
+    : 'Business Pro Website';
+
+  const validInitialPrice = matchedPkg ? matchedPkg.price : '';
   const getTemplate = (serviceKey, currentLang) => {
-    const entry = SERVICE_TEMPLATES[serviceKey];
-    if (entry) return entry[currentLang] || entry.sw;
+    const pkg = getServiceByName(serviceKey);
+    if (pkg) {
+      return currentLang === 'en'
+        ? `Hello Vifani Digital, I would like to request the "${pkg.name}" package (${pkg.price}). Details of my project/company are: `
+        : `Habari Vifani Digital, nahitaji kifurushi cha "${pkg.name}" (${pkg.price}). Maelezo ya mradi/kampuni yangu ni: `;
+    }
+
+    const extra = EXTRA_CONTACT_SERVICES.find((item) => item.name === serviceKey);
+    if (extra) {
+      return extra[currentLang] || extra.sw;
+    }
+
     return currentLang === 'en'
       ? `Hello Vifani Digital, I would like to request "${serviceKey}". Please contact me to get started.`
       : `Habari Vifani Digital, nahitaji huduma ya "${serviceKey}". Tafadhali tuwasiliane ili tuanze.`;
@@ -87,9 +64,9 @@ function ContactFormContent() {
     name: '',
     email: '',
     phone: '',
-    service: 'Business Pro Website',
-    price: '',
-    message: SERVICE_TEMPLATES['Business Pro Website'].sw,
+    service: validInitialService,
+    price: validInitialPrice,
+    message: getTemplate(validInitialService, lang),
     website_url: '',
   });
 
@@ -97,16 +74,21 @@ function ContactFormContent() {
   const [serverError, setServerError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+
   useEffect(() => {
-    const targetService = selectedPackage || formData.service;
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    const targetService = rawPackage ? validInitialService : formData.service;
+    const targetPkg = getServiceByName(targetService);
     setFormData((prev) => ({
       ...prev,
       service: targetService,
-      price: selectedPrice || prev.price,
+      price: targetPkg ? targetPkg.price : '',
       message: getTemplate(targetService, lang),
     }));
-  }, [selectedPackage, selectedPrice, lang]);
-
+  }, [rawPackage, lang]);
   const validateForm = () => {
     const newErrors = {};
     const urlOrCodeRegex = /(https?:\/\/|www\.|\.com\/|\.net\/|\.org\/|<|>|script)/i;
@@ -156,6 +138,8 @@ function ContactFormContent() {
     setFormData((prev) => {
       const updated = { ...prev, [field]: value };
       if (field === 'service') {
+        const pkg = getServiceByName(value);
+        updated.price = pkg ? pkg.price : '';
         updated.message = getTemplate(value, lang);
       }
       return updated;
@@ -201,15 +185,15 @@ function ContactFormContent() {
       setLoading(false);
     }
   };
-
   const resetForm = () => {
     setSubmitted(false);
+    const defaultPkg = getServiceByName('Business Pro Website');
     setFormData({
       name: '',
       email: '',
       phone: '',
       service: 'Business Pro Website',
-      price: '',
+      price: defaultPkg ? defaultPkg.price : '',
       message: getTemplate('Business Pro Website', lang),
       website_url: '',
     });
@@ -227,6 +211,11 @@ function ContactFormContent() {
       ? `Hello Vifani Digital! I just submitted a request on your website:\n• Name: ${formData.name}\n• Service: ${formData.service}\n• Phone: ${formData.phone}`
       : `Habari Vifani Digital! Nimetuma ombi kwenye tovuti:\n• Jina: ${formData.name}\n• Huduma: ${formData.service}\n• Simu: ${formData.phone}`
   );
+
+  if (!mounted) {
+    return <div className="min-h-screen bg-slate-950" />;
+  }
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <style jsx>{`
@@ -248,7 +237,6 @@ function ContactFormContent() {
           animation: drawCheck 0.45s 0.25s ease-out forwards;
         }
       `}</style>
-
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 pt-14 pb-10 text-center">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-5 text-xs font-semibold tracking-wider text-blue-400 uppercase bg-blue-950/60 border border-blue-800/60 rounded-full">
@@ -448,7 +436,7 @@ function ContactFormContent() {
                 noValidate
                 className="bg-slate-900/80 border border-slate-800 p-7 sm:p-10 rounded-3xl space-y-6 shadow-xl"
               >
-                {selectedPackage && (
+                {(matchedPkg || matchedExtra) && (
                   <div className="bg-blue-950/60 border border-blue-500/40 rounded-2xl p-4 flex items-center gap-3">
                     <Sparkles className="w-5 h-5 text-blue-400 shrink-0" />
                     <div>
@@ -456,8 +444,10 @@ function ContactFormContent() {
                         {isEn ? 'Selected Service' : 'Huduma Uliyochagua'}
                       </p>
                       <p className="text-sm text-white font-bold">
-                        {selectedPackage}{' '}
-                        {selectedPrice && <span className="text-emerald-400">({selectedPrice})</span>}
+                        {validInitialService}{' '}
+                        {validInitialPrice && (
+                          <span className="text-emerald-400">({validInitialPrice})</span>
+                        )}
                       </p>
                     </div>
                   </div>
@@ -522,7 +512,6 @@ function ContactFormContent() {
                     )}
                   </div>
                 </div>
-
                 {/* Row 2: Email & Service */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
@@ -558,32 +547,20 @@ function ContactFormContent() {
                       onChange={(e) => handleChange('service', e.target.value)}
                       className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-sm text-white focus:border-blue-500 outline-none"
                     >
-                      {selectedPackage && !SERVICE_TEMPLATES[selectedPackage] && (
-                        <option value={selectedPackage}>{selectedPackage}</option>
-                      )}
-                      <option value="Business Pro Website">Business Pro Website (TZS 450,000)</option>
-                      <option value="Starter Landing Page">Starter Landing Page (TZS 180,000)</option>
-                      <option value="E-Commerce & Online Store">E-Commerce & Online Store (TZS 650,000)</option>
-                      <option value="Google Profile & Business Email">Google Profile & Business Email (TZS 80,000)</option>
-                      <option value="Matumizi ya Vifani Jamii (Vikoba SaaS)">
-                        {isEn ? 'Use Vifani Jamii Platform (Vikoba SaaS)' : 'Matumizi ya Vifani Jamii (Vikoba SaaS)'}
-                      </option>
-                      <option value="Matumizi ya Mfumo wa Wi-Fi (Hotspot SaaS)">
-                        {isEn ? 'Use Vifani Wi-Fi Hotspot System (SaaS)' : 'Matumizi ya Mfumo wa Wi-Fi (Hotspot SaaS)'}
-                      </option>
-                      <option value="Custom System & FinTech API">Custom System & FinTech API (TZS 900,000+)</option>
-                      <option value="IT Support & Wi-Fi Hotspot">IT Support & Wi-Fi Hotspot (TZS 100,000+)</option>
-                      <option value="AI Website Chatbot & Assistant">AI Website Chatbot & Assistant (TZS 250,000)</option>
-                      <option value="WhatsApp Business Automation Bot">WhatsApp Business Automation Bot (TZS 200,000)</option>
-                      <option value="Cloud VPS & Server Management">Cloud VPS & Server Management (TZS 150,000)</option>
-
-                      <option value="Huduma Nyingine Maalum">
-                        {isEn ? 'Other Custom Service' : 'Huduma Nyingine Maalum'}
-                      </option>
-                      
+                      {servicesData.packages.map((pkg) => (
+                        <option key={pkg.id} value={pkg.name}>
+                          {pkg.name} ({pkg.price})
+                        </option>
+                      ))}
+                      {EXTRA_CONTACT_SERVICES.map((item) => (
+                        <option key={item.name} value={item.name}>
+                          {isEn ? item.labelEn : item.labelSw}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
+
                 {/* Row 3: Message */}
                 <div>
                   <div className="flex justify-between items-center mb-2">

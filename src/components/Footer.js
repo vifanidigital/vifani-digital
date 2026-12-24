@@ -1,7 +1,7 @@
-  'use client';
+'use client';
 
 import Link from 'next/link';
-import { MapPin, Phone, Mail, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { MapPin, Phone, Mail, MessageCircle, ArrowUpRight, Building2 } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -18,7 +18,7 @@ export default function Footer() {
   const socialLinks = [
     {
       name: 'Instagram',
-      href: 'https://' + ['www', 'instagram', 'com'].join('.') + '/vifanidigital',
+      href: 'https://www.instagram.com/vifanidigital?utm_source=qr&bqrl=ZmgydzhkZDRiN2ps',
       style:
         'hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:text-white hover:border-pink-400/50 hover:shadow-lg hover:shadow-pink-500/25',
       svg: (
@@ -29,7 +29,7 @@ export default function Footer() {
     },
     {
       name: 'Facebook',
-      href: 'https://' + ['www', 'facebook', 'com'].join('.') + '/share/1DRFEddcbE/',
+      href: 'https://www.facebook.com/share/1DRFEddcbE/',
       style:
         'hover:bg-blue-600 hover:text-white hover:border-blue-400/50 hover:shadow-lg hover:shadow-blue-500/25',
       svg: (
@@ -40,7 +40,7 @@ export default function Footer() {
     },
     {
       name: 'TikTok',
-      href: 'https://' + ['www', 'tiktok', 'com'].join('.') + '/@vifanidigital',
+      href: 'https://www.tiktok.com/@vifanidigital?_r=1&_t=ZS-9CFLQsYcLdG',
       style:
         'hover:bg-slate-800 hover:text-cyan-300 hover:border-cyan-400/50 hover:shadow-lg hover:shadow-cyan-500/25',
       svg: (
@@ -51,7 +51,7 @@ export default function Footer() {
     },
     {
       name: 'YouTube',
-      href: 'https://' + ['www', 'youtube', 'com'].join('.') + '/@vifanidigital',
+      href: 'https://youtube.com/@vifanidigital?si=n7zrxhUJM6Km-ExA',
       style:
         'hover:bg-red-600 hover:text-white hover:border-red-400/50 hover:shadow-lg hover:shadow-red-500/25',
       svg: (
@@ -61,8 +61,6 @@ export default function Footer() {
       ),
     },
   ];
-
-
 
   return (
     <>
@@ -79,7 +77,6 @@ export default function Footer() {
           {isEn ? 'Chat on WhatsApp' : 'Chat WhatsApp'}
         </span>
       </a>
-
       {/* Main Footer */}
       <footer className="bg-slate-950 border-t border-slate-800/80 text-slate-400 pt-16 pb-10">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
@@ -95,11 +92,15 @@ export default function Footer() {
                 Vifani <span className="text-blue-400">Digital</span>
               </span>
             </Link>
-            <p className="text-sm leading-relaxed text-slate-400">
+            <p className="text-sm leading-relaxed text-slate-400 mb-4">
               {isEn
-                ? 'We build modern websites, mobile payment systems, corporate emails, and IT solutions that grow businesses and institutions across Tanzania.'
-                : 'Tunajenga tovuti za kisasa, mifumo ya malipo ya simu, barua pepe za kiofisi, na suluhisho za IT zinazokuza biashara na taasisi Tanzania.'}
+                ? 'We build modern websites, AI chatbots, mobile payment systems, corporate emails, and cloud infrastructure that grow businesses across Tanzania.'
+                : 'Tunajenga tovuti za kisasa, AI chatbots, mifumo ya malipo ya simu, barua pepe za kiofisi, na suluhisho za IT zinazokuza biashara Tanzania.'}
             </p>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400 bg-emerald-950/50 border border-emerald-800/50 px-3 py-1.5 rounded-lg">
+              <Building2 className="w-3.5 h-3.5" />
+              <span>{isEn ? 'BRELA Reg. No: 722823' : 'Usajili BRELA Na: 722823'}</span>
+            </div>
           </div>
 
           {/* Column 2: Quick Links */}
@@ -143,20 +144,25 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/miradi" className="hover:text-emerald-400 transition">
-                  {isEn ? 'Vifani Jamii (Vikoba System)' : 'Vifani Jamii (Mfumo wa Vikoba)'}
-                </Link>
-              </li>
-              <li>
                 <a
                   href="https://aura.or.tz"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-blue-400 transition inline-flex items-center gap-1"
                 >
-                  <span>Aura Radio Online</span>
+                  <span>Aura Radio Online (Live)</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
+              </li>
+              <li>
+                <Link href="/miradi" className="hover:text-emerald-400 transition">
+                  {isEn ? 'Vifani Jamii (Vikoba System)' : 'Vifani Jamii (Mfumo wa Vikoba)'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/huduma" className="hover:text-blue-400 transition">
+                  AI Chatbots & WhatsApp Bots
+                </Link>
               </li>
               <li>
                 <Link href="/huduma" className="hover:text-blue-400 transition">
@@ -165,12 +171,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/huduma" className="hover:text-blue-400 transition">
-                  Business Email & Google Profile
-                </Link>
-              </li>
-              <li>
-                <Link href="/huduma" className="hover:text-blue-400 transition">
-                  Hotspot Wi-Fi Billing & IT Support
+                  Cloud VPS & Hotspot Wi-Fi Billing
                 </Link>
               </li>
             </ul>
@@ -229,11 +230,17 @@ export default function Footer() {
 
         {/* Bottom Legal Bar */}
         <div className="max-w-7xl mx-auto px-4 border-t border-slate-900 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-          <p>
-            {isEn
-              ? '© 2026 Vifani Digital. All rights reserved.'
-              : '© 2026 Vifani Digital. Haki zote zimehifadhiwa.'}
-          </p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+            <p>
+              {isEn
+                ? '© 2026 Vifani Digital. All rights reserved.'
+                : '© 2026 Vifani Digital. Haki zote zimehifadhiwa.'}
+            </p>
+            <span className="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              {isEn ? 'All Systems Operational' : 'Mifumo Yote Iko Hewani'}
+            </span>
+          </div>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-slate-300 transition">
               {isEn ? 'Privacy Policy' : 'Sera ya Faragha (Privacy Policy)'}

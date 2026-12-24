@@ -17,6 +17,7 @@ import {
   MapPin,
   Sparkles,
   CheckCircle2,
+  Building2,
 } from 'lucide-react';
 
 export default function KuhusuPage() {
@@ -34,22 +35,22 @@ export default function KuhusuPage() {
     {
       title: isEn ? 'Quality & High Speed' : 'Ubora & Kasi ya Juu',
       desc: isEn
-        ? 'We use modern technologies that ensure your websites and systems load fast and run reliably without downtime.'
-        : 'Tunatumia teknolojia za kisasa zinazohakikisha tovuti na mifumo yako inafunguka haraka na kufanya kazi bila kukwama.',
+        ? 'We use modern technologies (Next.js, Cloud VPS) that ensure your websites and systems load fast and run reliably without downtime.'
+        : 'Tunatumia teknolojia za kisasa (Next.js, Cloud VPS) zinazohakikisha tovuti na mifumo yako inafunguka haraka bila kukwama.',
       icon: <Zap className="w-6 h-6 text-blue-400" />,
     },
     {
       title: isEn ? 'Transparency & Trust' : 'Uwazi & Uaminifu',
       desc: isEn
-        ? 'We provide clear upfront quotations with zero hidden charges, and hand over full ownership of your work.'
-        : 'Tunatoa makadirio ya bei yaliyo wazi tangu mwanzo bila gharama zilizofichwa, na tunakabidhi umiliki kamili wa kazi yako.',
+        ? 'We are a BRELA-registered business providing clear upfront quotations with zero hidden charges and full client ownership.'
+        : 'Tumesajiliwa kisheria (BRELA), tunatoa makadirio ya bei yaliyo wazi bila gharama zilizofichwa, na tunakabidhi umiliki kamili wa kazi yako.',
       icon: <ShieldCheck className="w-6 h-6 text-emerald-400" />,
     },
     {
-      title: isEn ? 'Innovation & Automation' : 'Ubunifu & Automation',
+      title: isEn ? 'AI & Smart Automation' : 'AI & Smart Automation',
       desc: isEn
-        ? 'We go beyond basic software—integrating mobile money and automated SMS alerts to eliminate manual work.'
-        : 'Hatujengi mifumo ya kawaida tu; tunaunganisha malipo ya simu na SMS za kiotomatiki ili kupunguza kazi za mikono.',
+        ? 'We go beyond static websites—integrating AI chatbots, WhatsApp bots, mobile money, and automated SMS alerts.'
+        : 'Hatujengi tovuti za kawaida tu; tunaunganisha AI Chatbots, WhatsApp Bots, malipo ya simu, na SMS za kiotomatiki.',
       icon: <Award className="w-6 h-6 text-purple-400" />,
     },
     {
@@ -64,27 +65,35 @@ export default function KuhusuPage() {
   const faqs = [
     {
       q: isEn
-        ? 'How long does it take to build a company website?'
-        : 'Inachukua muda gani kutengeneza tovuti ya kampuni?',
+        ? 'What are your payment terms? Do I pay everything upfront?'
+        : 'Utaratibu wenu wa malipo ukoje? Je, ninalipa pesa yote mwanzoni?',
       a: isEn
-        ? 'A single-page Landing Page takes 2 to 3 days, while a complete multi-page website for a company, school, or hotel takes 4 to 7 days depending on content readiness.'
-        : 'Tovuti ya ukurasa mmoja (Landing Page) huchukua siku 2 hadi 3, wakati tovuti kamili ya kampuni, shule, au hoteli yenye kurasa nyingi huchukua siku 4 hadi 7 kulingana na upatikanaji wa taarifa kutoka kwako.',
+        ? 'No. We work on a transparent 50/50 milestone structure: 50% initial deposit to register your domain and begin development, and the remaining 50% after you preview and approve the completed work before final launch.'
+        : 'Hapana. Tunatumia utaratibu wa uwazi wa 50/50: unalipa asilimia 50 ya awali ili kusajili domain na kuanza kazi, na asilimia 50 iliyobaki unailipa baada ya kukagua mfumo uliokamilika kabla ya kuuzindua rasmi.',
+    },
+    {
+      q: isEn
+        ? 'How long does it take to build a company website or AI chatbot?'
+        : 'Inachukua muda gani kutengeneza tovuti ya kampuni au AI Chatbot?',
+      a: isEn
+        ? 'A single-page Landing Page or AI Chatbot takes 2 to 3 days, while a complete multi-page website for a company, school, or hotel takes 4 to 7 days depending on content readiness.'
+        : 'Tovuti ya ukurasa mmoja (Landing Page) au AI Chatbot huchukua siku 2 hadi 3, wakati tovuti kamili ya kampuni, shule, au hoteli yenye kurasa nyingi huchukua siku 4 hadi 7 kulingana na upatikanaji wa taarifa kutoka kwako.',
     },
     {
       q: isEn
         ? 'Do you help register domain names (.co.tz) and corporate emails?'
         : 'Je, mnanisaidia kusajili jina la tovuti (.co.tz) na barua pepe za ofisi?',
       a: isEn
-        ? 'Yes! We register your domain (.co.tz, .or.tz, or .com), set up corporate emails (e.g., info@yourcompany.co.tz), and verify your Google Business Profile on Maps.'
-        : 'Ndiyo, tunakusajilia kikoa (.co.tz, .or.tz au .com), tunakutengenezea barua pepe za kiofisi (mfano: info@kampuniyako.co.tz), na kukuunganisha na Google Business Profile ili uonekane kwenye ramani.',
+        ? 'Yes! We register your domain (.co.tz, .or.tz, or .com) under your name, set up corporate emails (e.g., info@yourcompany.co.tz), and verify your Google Business Profile on Maps.'
+        : 'Ndiyo, tunakusajilia kikoa (.co.tz, .or.tz au .com) kwa umiliki wako, tunakutengenezea barua pepe za kiofisi (mfano: info@kampuniyako.co.tz), na kukuunganisha na Google Business Profile.',
     },
     {
       q: isEn
         ? 'Can you integrate mobile money payments into my system?'
         : 'Mnaweza kuunganisha malipo ya simu kwenye mfumo wangu?',
       a: isEn
-        ? 'Absolutely. We integrate systems with M-Pesa, Mixx by Yas, Airtel Money, and AzamPay so customers pay directly and receive instant SMS receipts.'
-        : 'Kabisa. Tunaunganisha mifumo na M-Pesa, Mixx by Yas, Airtel Money, na AzamPay ili wateja wako walipe moja kwa moja na kupata risiti za SMS papo hapo.',
+        ? 'Absolutely. We integrate websites and custom systems with M-Pesa, Mixx by Yas, Airtel Money, and AzamPay so customers pay directly and receive instant SMS receipts.'
+        : 'Kabisa. Tunaunganisha tovuti na mifumo maalum na M-Pesa, Mixx by Yas, Airtel Money, na AzamPay ili wateja walipe moja kwa moja na kupata risiti za SMS papo hapo.',
     },
     {
       q: isEn
@@ -137,20 +146,37 @@ export default function KuhusuPage() {
             )}
           </h1>
 
-          <p className="text-slate-400 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
+          <p className="text-slate-400 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
             {isEn ? (
               <>
-                <strong className="text-white">Vifani Digital</strong> is a technology company headquartered in Iringa, Tanzania. We specialize in designing and building modern websites, management and mobile payment systems, corporate emails, and IT infrastructure solutions for businesses, schools, and institutions.
+                <strong className="text-white">Vifani Digital</strong> is a registered technology business headquartered in Iringa, Tanzania. We specialize in building modern websites, AI chatbots, mobile payment systems, corporate emails, and cloud infrastructure for businesses, schools, and institutions.
               </>
             ) : (
               <>
-                <strong className="text-white">Vifani Digital</strong> ni kampuni ya teknolojia yenye makao yake makuu mkoani Iringa, Tanzania. Tumejikita katika kubuni na kujenga tovuti za kisasa, mifumo ya usimamizi na malipo ya simu, barua pepe za kiofisi, na huduma za miundombinu ya IT kwa biashara, shule, na taasisi mbalimbali.
+                <strong className="text-white">Vifani Digital</strong> ni kampuni ya teknolojia iliyosajiliwa rasmi ikiwa na makao yake makuu mkoani Iringa, Tanzania. Tumejikita katika kujenga tovuti za kisasa, AI chatbots, mifumo ya malipo ya simu, barua pepe za kiofisi, na huduma za Cloud VPS kwa biashara, shule, na taasisi.
               </>
             )}
           </p>
+
+          {/* Official Registration & Credentials Bar */}
+          <div className="inline-flex flex-wrap justify-center items-center gap-4 sm:gap-8 bg-slate-900/80 border border-slate-800 px-6 py-3.5 rounded-2xl text-xs sm:text-sm">
+            <span className="flex items-center gap-2 text-emerald-400 font-semibold">
+              <Building2 className="w-4 h-4" />
+              <span>{isEn ? 'BRELA Registered (No. 722823)' : 'Usajili wa BRELA (Na. 722823)'}</span>
+            </span>
+            <span className="hidden sm:inline text-slate-700">|</span>
+            <span className="flex items-center gap-2 text-blue-400 font-semibold">
+              <MapPin className="w-4 h-4" />
+              <span>Iringa, Tanzania</span>
+            </span>
+            <span className="hidden sm:inline text-slate-700">|</span>
+            <span className="flex items-center gap-2 text-slate-300 font-semibold">
+              <ShieldCheck className="w-4 h-4 text-purple-400" />
+              <span>{isEn ? '100% Client Ownership' : 'Umiliki Kamili wa Mteja'}</span>
+            </span>
+          </div>
         </div>
       </section>
-
       {/* 2. Company Overview & Mission / Vision */}
       <section className="max-w-7xl mx-auto px-4 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
@@ -165,22 +191,24 @@ export default function KuhusuPage() {
             </h2>
             <p className="text-slate-400 leading-relaxed text-sm sm:text-base">
               {isEn
-                ? 'We understand that many businesses lose customers and valuable time relying on manual processes or lacking a credible online presence. Vifani Digital bridges that gap by delivering clear, affordable, and results-driven digital solutions.'
-                : 'Tunaelewa kuwa biashara nyingi zinapoteza wateja na muda mwingi kwa kutumia mifumo ya zamani au kutokuonekana kitaalamu mtandaoni. Vifani Digital ilianzishwa ili kuziba pengo hilo kwa kutoa suluhisho zinazoeleweka, zenye gharama nafuu, na zinazoleta matokeo ya haraka.'}
+                ? 'We understand that many businesses lose customers and valuable time relying on manual processes or lacking a credible online presence. Vifani Digital bridges that gap by delivering clear, reliable, and results-driven digital solutions.'
+                : 'Tunaelewa kuwa biashara nyingi zinapoteza wateja na muda mwingi kwa kutumia mifumo ya zamani au kutokuonekana kitaalamu mtandaoni. Vifani Digital ilianzishwa ili kuziba pengo hilo kwa kutoa suluhisho zinazoeleweka, imara, na zinazoleta matokeo ya haraka.'}
             </p>
             <div className="space-y-3 pt-2">
               {(isEn
                 ? [
-                    'Websites, E-Commerce & Online Streaming Platforms',
+                    'Modern Websites, E-Commerce & Online Streaming Platforms',
+                    'AI Website Chatbots & WhatsApp Business Automation Bots',
                     'Vikoba Systems (Vifani Jamii), School & Mobile Money APIs',
                     'Domain Registration (.co.tz), Business Emails & Google Maps',
-                    'IT Support, CCTV Security & Wi-Fi Hotspot Billing',
+                    'Linux Cloud VPS Management, CCTV & Wi-Fi Hotspot Billing',
                   ]
                 : [
                     'Utengenezaji wa Tovuti, E-Commerce & Majukwaa ya Mtandaoni',
+                    'AI Website Chatbots & WhatsApp Business Automation Bots',
                     'Mifumo ya Vikoba (Vifani Jamii), Shule & Malipo ya Simu',
                     'Usajili wa Vikoa (.co.tz), Business Emails & Google Maps',
-                    'Huduma za IT Support, CCTV & Mifumo ya Wi-Fi Hotspot',
+                    'Usimamizi wa Seva (Cloud VPS), CCTV & Wi-Fi Hotspot Billing',
                   ]
               ).map((point, idx) => (
                 <div key={idx} className="flex items-center gap-3 text-sm text-slate-200">
@@ -215,8 +243,8 @@ export default function KuhusuPage() {
               </h3>
               <p className="text-sm text-slate-400 leading-relaxed">
                 {isEn
-                  ? 'To be the #1 trusted provider of software development, web platforms, and IT support services for entrepreneurs and institutions across Tanzania.'
-                  : 'Kuwa chaguo namba moja la huduma za uundaji wa mifumo, tovuti, na usaidizi wa teknolojia (IT) kwa wajasiriamali na taasisi nchini Tanzania.'}
+                  ? 'To be the #1 trusted provider of software development, AI automation, web platforms, and IT infrastructure services across Tanzania.'
+                  : 'Kuwa chaguo namba moja la huduma za uundaji wa mifumo, AI automation, tovuti, na usaidizi wa teknolojia (IT) nchini Tanzania.'}
               </p>
             </div>
           </div>
