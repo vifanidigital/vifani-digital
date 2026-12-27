@@ -196,7 +196,7 @@ export default function RootLayout({ children }) {
         description:
           'BRELA-registered software, web development, AI automation, mobile money integration, and IT infrastructure company serving Iringa and all of Tanzania.',
         telephone: '+255750333572',
-        email: 'vifanidigital@gmail.com',
+        email: 'info@vifanidigital.com',
         priceRange: 'TZS 150,000 - TZS 2,500,000+',
         taxID: '722823',
         address: {

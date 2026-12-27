@@ -114,11 +114,11 @@ export default function PrivacyPage() {
           <p className="text-sm leading-relaxed text-slate-400">
             {isEn ? (
               <>
-                If you have any questions about this policy or wish to have your records removed from our systems, contact us via email at <strong className="text-white">vifanidigital@gmail.com</strong> or phone at <strong className="text-white">+255 750 333 572</strong>.
+                If you have any questions about this policy or wish to have your records removed from our systems, contact us via email at <strong className="text-white">info@vifanidigital.com</strong> or phone at <strong className="text-white">+255 750 333 572</strong>.
               </>
             ) : (
               <>
-                Kama una swali lolote kuhusu sera hii au unataka taarifa zako zifutwe kwenye mifumo yetu, wasiliana nasi kupitia barua pepe: <strong className="text-white">vifanidigital@gmail.com</strong> au simu: <strong className="text-white">+255 750 333 572</strong>.
+                Kama una swali lolote kuhusu sera hii au unataka taarifa zako zifutwe kwenye mifumo yetu, wasiliana nasi kupitia barua pepe: <strong className="text-white">info@vifanidigital.com</strong> au simu: <strong className="text-white">+255 750 333 572</strong>.
               </>
             )}
           </p>
