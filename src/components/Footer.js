@@ -195,8 +195,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-purple-400 shrink-0" />
-                <a href="mailto:vifanidigital@gmail.com" className="hover:text-white transition">
-                  vifanidigital@gmail.com
+                <a href="mailto:info@vifanidigital.com" className="hover:text-white transition">
+                  info@vifanidigital.com
                 </a>
               </li>
             </ul>

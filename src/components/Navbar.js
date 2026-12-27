@@ -110,8 +110,8 @@ export default function Navbar() {
               <span>+255 750 333 572</span>
             </a>
             <span className="text-slate-600">|</span>
-            <a href="mailto:vifanidigital@gmail.com" className="hover:text-white transition">
-              vifanidigital@gmail.com
+            <a href="mailto:info@vifanidigital.com" className="hover:text-white transition">
+              info@vifanidigital.com
             </a>
           </div>
         </div>

@@ -102,11 +102,14 @@ export async function POST(request) {
     // 2. Link ya Admin kumjibu mteja moja kwa moja
     const adminMessage = 'Habari ' + name + ', asante kwa kutuma ombi la "' + service + '" (' + refId + ') kwenye tovuti ya Vifani Digital. Mimi ni mtaalamu kutoka Vifani Digital, tuongee kuhusu mradi wako.';
     const adminReplyWaUrl = ['https://', 'wa.me/', clientWaNumber, '?text=', encodeURIComponent(adminMessage)].join('');
+
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
+      host: ['smtp', 'resend', 'com'].join('.'),
+      port: 465,
+      secure: true,
       auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
+        user: 'resend',
+        pass: process.env.RESEND_API_KEY,
       },
     });
 
@@ -216,7 +219,7 @@ export async function POST(request) {
           </div>
           <div style="background-color: #0f172a; padding: 22px 30px; text-align: center; color: #94a3b8; font-size: 12px; line-height: 1.6;">
             <strong style="color: #ffffff;">Vifani Digital</strong> • BRELA Reg. No: 722823<br />
-            Iringa, Tanzania • Simu: +255 750 333 572 • vifanidigital@gmail.com<br />
+            Iringa, Tanzania • Simu: +255 750 333 572 • info@vifanidigital.com<br />
             <a href="https://vifanidigital.com" style="color: #60a5fa; text-decoration: none;">https://vifanidigital.com</a>
           </div>
         </div>
@@ -224,8 +227,8 @@ export async function POST(request) {
     `;
 
     const adminMail = {
-      from: '"Vifani Digital System" <' + process.env.EMAIL_USER + '>',
-      to: 'vifanidigital@gmail.com',
+      from: '"Vifani Digital System" <info@vifanidigital.com>',
+      to: 'info@vifanidigital.com',
       replyTo: email,
       subject: '🔔 Ombi Jipya [' + refId + ']: ' + service + ' - ' + name,
       text: 'OMBI JIPYA (' + refId + ')\nJina: ' + name + '\nSimu: ' + cleanPhone + '\nEmail: ' + email + '\nHuduma: ' + service + ' (' + verifiedPrice + ')\nWhatsApp Mteja: ' + adminReplyWaUrl + '\nMaelezo: ' + message,
@@ -233,9 +236,9 @@ export async function POST(request) {
     };
 
     const clientAutoReply = {
-      from: '"Vifani Digital" <' + process.env.EMAIL_USER + '>',
+      from: '"Vifani Digital" <info@vifanidigital.com>',
       to: email,
-      replyTo: 'vifanidigital@gmail.com',
+      replyTo: 'info@vifanidigital.com',
       subject: 'Uthibitisho wa Ombi Lako [' + refId + '] - ' + service + ' | Vifani Digital',
       text: 'Habari ' + name + ',\n\nAsante kwa kuwasiliana na Vifani Digital! Tumepokea ombi lako (' + refId + ') kuhusu "' + service + '" (' + verifiedPrice + ').\n\nZungumza nasi WhatsApp moja kwa moja: ' + clientSupportWaUrl + '\nSimu: +255 750 333 572\nVifani Digital - Iringa, Tanzania',
       html: clientHtml,

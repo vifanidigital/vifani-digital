@@ -318,7 +318,7 @@ function ContactFormContent() {
                 </a>
 
                 <a
-                  href="mailto:vifanidigital@gmail.com"
+                  href="mailto:info@vifanidigital.com"
                   className="flex items-center gap-4 p-4 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-purple-500/50 transition"
                 >
                   <div className="w-11 h-11 rounded-xl bg-purple-950 border border-purple-800/60 flex items-center justify-center text-purple-400 shrink-0">
@@ -328,7 +328,7 @@ function ContactFormContent() {
                     <div className="text-sm font-bold text-white">
                       {isEn ? 'Official Email' : 'Barua Pepe Rasmi'}
                     </div>
-                    <div className="text-xs text-slate-400 mt-0.5">vifanidigital@gmail.com</div>
+                    <div className="text-xs text-slate-400 mt-0.5">info@vifanidigital.com</div>
                   </div>
                 </a>
 
