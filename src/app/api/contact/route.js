@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
 import { getServiceByName } from '@/lib/services';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 
@@ -8,6 +7,13 @@ const rateLimitMap = new Map();
 function sanitizeText(str) {
   if (typeof str !== 'string') return '';
   return str.replace(/[<>]/g, '').replace(/javascript:/gi, '').trim();
+}
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function containsMaliciousContent(text) {
@@ -83,6 +89,14 @@ export async function POST(request) {
       );
     }
 
+    if (!process.env.RESEND_API_KEY) {
+      console.error('Contact API Error: RESEND_API_KEY haipo kwenye environment variables.');
+      return NextResponse.json(
+        { success: false, message: 'Hitilafu ya kimtandao imetokea. Tafadhali jaribu tena au tumia WhatsApp.' },
+        { status: 500 }
+      );
+    }
+
     const refId = 'VFD-' + Math.floor(100000 + Math.random() * 900000);
     const dateStr = new Date().toLocaleDateString('sw-TZ', {
       timeZone: 'Africa/Dar_es_Salaam',
@@ -103,29 +117,23 @@ export async function POST(request) {
     const adminMessage = 'Habari ' + name + ', asante kwa kutuma ombi la "' + service + '" (' + refId + ') kwenye tovuti ya Vifani Digital. Mimi ni mtaalamu kutoka Vifani Digital, tuongee kuhusu mradi wako.';
     const adminReplyWaUrl = ['https://', 'wa.me/', clientWaNumber, '?text=', encodeURIComponent(adminMessage)].join('');
 
-    const transporter = nodemailer.createTransport({
-      host: ['smtp', 'resend', 'com'].join('.'),
-      port: 465,
-      secure: true,
-      auth: {
-        user: 'resend',
-        pass: process.env.RESEND_API_KEY,
-      },
-    });
+    const safeNameHtml = escapeHtml(name);
+    const safeServiceHtml = escapeHtml(service);
+    const safeMessageHtml = escapeHtml(message);
 
     const adminHtml = `
       <div style="font-family: 'Segoe UI', Arial, sans-serif; background-color: #f1f5f9; padding: 30px 15px; color: #0f172a;">
         <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0;">
           <div style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); padding: 24px 30px; color: #ffffff;">
             <span style="display: inline-block; background-color: #10b981; color: #ffffff; font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">Ombi Jipya la Mteja</span>
-            <h2 style="margin: 10px 0 4px; font-size: 22px;">${service}</h2>
+            <h2 style="margin: 10px 0 4px; font-size: 22px;">${safeServiceHtml}</h2>
             <p style="margin: 0; font-size: 13px; color: #cbd5e1;">Kumbukumbu: <strong>${refId}</strong> • ${dateStr}</p>
           </div>
           <div style="padding: 28px 30px;">
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 14px;">
               <tr>
                 <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; width: 38%;">Jina la Mteja:</td>
-                <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-weight: 700; color: #0f172a;">${name}</td>
+                <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-weight: 700; color: #0f172a;">${safeNameHtml}</td>
               </tr>
               <tr>
                 <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;">Simu / WhatsApp:</td>
@@ -137,7 +145,7 @@ export async function POST(request) {
               </tr>
               <tr>
                 <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;">Huduma:</td>
-                <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-weight: 700; color: #0f172a;">${service}</td>
+                <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-weight: 700; color: #0f172a;">${safeServiceHtml}</td>
               </tr>
               <tr>
                 <td style="padding: 10px 0; color: #64748b;">Makadirio ya Bei:</td>
@@ -146,7 +154,7 @@ export async function POST(request) {
             </table>
             <div style="background-color: #f8fafc; border-left: 4px solid #2563eb; padding: 16px; border-radius: 8px; margin-bottom: 26px;">
               <p style="margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #64748b;">Maelezo ya Mradi Kutoka Kwa Mteja:</p>
-              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #1e293b; white-space: pre-line;">${message}</p>
+              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #1e293b; white-space: pre-line;">${safeMessageHtml}</p>
             </div>
             <div style="text-align: center;">
               <a href="${adminReplyWaUrl}" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #10b981; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 13px 24px; border-radius: 10px; margin: 5px;">
@@ -175,7 +183,7 @@ export async function POST(request) {
               </span>
             </div>
             <p style="font-size: 16px; color: #0f172a; margin: 0 0 14px;">
-              Habari <strong>${name}</strong>,
+              Habari <strong>${safeNameHtml}</strong>,
             </p>
             <p style="font-size: 14px; line-height: 1.65; color: #334155; margin: 0 0 24px;">
               Asante kwa kuchagua <strong>Vifani Digital</strong>. Tunathibitisha kupokea ombi lako la huduma. Mtaalamu wetu anapitia maelezo yako sasa hivi na atawasiliana nawe ndani ya muda mfupi.
@@ -191,7 +199,7 @@ export async function POST(request) {
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; color: #64748b;">Huduma Uliyochagua:</td>
-                  <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: 700; text-align: right; color: #1d4ed8;">${service}</td>
+                  <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: 700; text-align: right; color: #1d4ed8;">${safeServiceHtml}</td>
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; color: #64748b;">Makadirio ya Gharama:</td>
@@ -226,36 +234,52 @@ export async function POST(request) {
       </div>
     `;
 
-    const adminMail = {
-      from: '"Vifani Digital System" <info@vifanidigital.com>',
-      to: 'info@vifanidigital.com',
-      replyTo: email,
-      subject: '🔔 Ombi Jipya [' + refId + ']: ' + service + ' - ' + name,
-      text: 'OMBI JIPYA (' + refId + ')\nJina: ' + name + '\nSimu: ' + cleanPhone + '\nEmail: ' + email + '\nHuduma: ' + service + ' (' + verifiedPrice + ')\nWhatsApp Mteja: ' + adminReplyWaUrl + '\nMaelezo: ' + message,
-      html: adminHtml,
+    const resendHeaders = {
+      'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+      'User-Agent': 'VifaniDigital/1.0',
     };
 
-    const clientAutoReply = {
-      from: '"Vifani Digital" <info@vifanidigital.com>',
-      to: email,
-      replyTo: 'info@vifanidigital.com',
-      subject: 'Uthibitisho wa Ombi Lako [' + refId + '] - ' + service + ' | Vifani Digital',
-      text: 'Habari ' + name + ',\n\nAsante kwa kuwasiliana na Vifani Digital! Tumepokea ombi lako (' + refId + ') kuhusu "' + service + '" (' + verifiedPrice + ').\n\nZungumza nasi WhatsApp moja kwa moja: ' + clientSupportWaUrl + '\nSimu: +255 750 333 572\nVifani Digital - Iringa, Tanzania',
-      html: clientHtml,
-    };
+    const sendAdminEmail = fetch('https://resend.com', {
+      method: 'POST',
+      headers: resendHeaders,
+      body: JSON.stringify({
+        from: 'Vifani Digital System <info@vifanidigital.com>',
+        to: ['info@vifanidigital.com'],
+        reply_to: email,
+        subject: '🔔 Ombi Jipya [' + refId + ']: ' + service + ' - ' + name,
+        text: 'OMBI JIPYA (' + refId + ')\nJina: ' + name + '\nSimu: ' + cleanPhone + '\nEmail: ' + email + '\nHuduma: ' + service + ' (' + verifiedPrice + ')\nWhatsApp Mteja: ' + adminReplyWaUrl + '\nMaelezo: ' + message,
+        html: adminHtml,
+      }),
+    }).then(async (res) => {
+      if (!res.ok) {
+        throw new Error('Admin Email Error (' + res.status + '): ' + (await res.text()));
+      }
+    });
 
-        const firstName = name.split(' ')[0] || name;
+    const sendClientEmail = fetch('https://resend.com', {
+      method: 'POST',
+      headers: resendHeaders,
+      body: JSON.stringify({
+        from: 'Vifani Digital <info@vifanidigital.com>',
+        to: [email],
+        reply_to: 'info@vifanidigital.com',
+        subject: 'Uthibitisho wa Ombi Lako [' + refId + '] - ' + service + ' | Vifani Digital',
+        text: 'Habari ' + name + ',\n\nAsante kwa kuwasiliana na Vifani Digital! Tumepokea ombi lako (' + refId + ') kuhusu "' + service + '" (' + verifiedPrice + ').\n\nZungumza nasi WhatsApp moja kwa moja: ' + clientSupportWaUrl + '\nSimu: +255 750 333 572\nVifani Digital - Iringa, Tanzania',
+        html: clientHtml,
+      }),
+    }).then(async (res) => {
+      if (!res.ok) {
+        throw new Error('Client Email Error (' + res.status + '): ' + (await res.text()));
+      }
+    });
+
+    const firstName = name.split(' ')[0] || name;
     const lastName = name.split(' ').slice(1).join(' ') || '';
 
-    const apiDomain = ['api', 'resend', 'com'].join('.');
-    const resendContactsEndpoint = 'https://' + apiDomain + '/contacts';
-
-    const saveToResendAudience = fetch(resendContactsEndpoint, {
+    const saveToResendAudience = fetch('https://resend.com', {
       method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
+      headers: resendHeaders,
       body: JSON.stringify({
         email: email,
         first_name: firstName,
@@ -271,15 +295,9 @@ export async function POST(request) {
       .catch((err) => console.error('Resend Audience Network Error:', err));
 
     await Promise.all([
-      transporter.sendMail(adminMail),
-      transporter.sendMail(clientAutoReply),
+      sendAdminEmail,
+      sendClientEmail,
       saveToResendAudience,
-    ]);
-
-
-    await Promise.all([
-      transporter.sendMail(adminMail),
-      transporter.sendMail(clientAutoReply),
     ]);
 
     return NextResponse.json(
