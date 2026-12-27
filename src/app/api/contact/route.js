@@ -244,6 +244,39 @@ export async function POST(request) {
       html: clientHtml,
     };
 
+        const firstName = name.split(' ')[0] || name;
+    const lastName = name.split(' ').slice(1).join(' ') || '';
+
+    const apiDomain = ['api', 'resend', 'com'].join('.');
+    const resendContactsEndpoint = 'https://' + apiDomain + '/contacts';
+
+    const saveToResendAudience = fetch(resendContactsEndpoint, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email: email,
+        first_name: firstName,
+        last_name: lastName,
+        unsubscribed: false,
+      }),
+    })
+      .then(async (res) => {
+        if (!res.ok) {
+          console.error('Resend Audience API Error:', res.status, await res.text());
+        }
+      })
+      .catch((err) => console.error('Resend Audience Network Error:', err));
+
+    await Promise.all([
+      transporter.sendMail(adminMail),
+      transporter.sendMail(clientAutoReply),
+      saveToResendAudience,
+    ]);
+
+
     await Promise.all([
       transporter.sendMail(adminMail),
       transporter.sendMail(clientAutoReply),
