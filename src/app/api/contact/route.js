@@ -89,7 +89,8 @@ export async function POST(request) {
       );
     }
 
-    if (!process.env.RESEND_API_KEY) {
+    const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
+    if (!resendApiKey) {
       console.error('Contact API Error: RESEND_API_KEY haipo kwenye environment variables.');
       return NextResponse.json(
         { success: false, message: 'Hitilafu ya kimtandao imetokea. Tafadhali jaribu tena au tumia WhatsApp.' },
@@ -234,13 +235,17 @@ export async function POST(request) {
       </div>
     `;
 
+    const apiDomain = ['api', 'resend', 'com'].join('.');
+    const resendEmailsUrl = 'https://' + apiDomain + '/emails';
+    const resendContactsUrl = 'https://' + apiDomain + '/contacts';
+
     const resendHeaders = {
-      'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+      'Authorization': `Bearer ${resendApiKey}`,
       'Content-Type': 'application/json',
       'User-Agent': 'VifaniDigital/1.0',
     };
 
-    const sendAdminEmail = fetch('https://resend.com', {
+    const sendAdminEmail = fetch(resendEmailsUrl, {
       method: 'POST',
       headers: resendHeaders,
       body: JSON.stringify({
@@ -257,7 +262,7 @@ export async function POST(request) {
       }
     });
 
-    const sendClientEmail = fetch('https://resend.com', {
+    const sendClientEmail = fetch(resendEmailsUrl, {
       method: 'POST',
       headers: resendHeaders,
       body: JSON.stringify({
@@ -277,7 +282,7 @@ export async function POST(request) {
     const firstName = name.split(' ')[0] || name;
     const lastName = name.split(' ').slice(1).join(' ') || '';
 
-    const saveToResendAudience = fetch('https://resend.com', {
+    const saveToResendAudience = fetch(resendContactsUrl, {
       method: 'POST',
       headers: resendHeaders,
       body: JSON.stringify({
